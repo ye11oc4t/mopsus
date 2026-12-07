@@ -1,0 +1,50 @@
+id: MOPSUS-2026-0014
+title: DeepSeek + Hermes Agent Autonomous Exploitation Campaign
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-07-30'
+timeline:
+  discovered: null
+  disclosed: '2026-07-30'
+  patched: null
+  exploited: null
+surface: Internet-Facing Web Applications
+cves:
+- CVE-2026-21858
+- CVE-2025-68613
+- CVE-2026-33017
+cwes:
+- MITRE T1190
+components:
+- Hermes Agent
+- DeepSeek
+- FOFA
+- n8n
+- Langflow
+summary: Unit 42 observed a Chinese-speaking actor use DeepSeek through Hermes Agent
+  to enumerate targets, rank vulnerabilities, acquire public exploit code, and initiate
+  attacks with limited human intervention; the exposed environment showed active tooling
+  for seven vulnerabilities.
+aiRole: Autonomous target discovery, CVE prioritization, exploit acquisition, and
+  attack execution
+quote: The agent surveyed ten product families, sampled exposed systems, selected
+  higher-value vulnerabilities, and attempted exploitation while managing its own
+  targeting workflow.
+quoteSource: Palo Alto Networks Unit 42, Jul 30, 2026
+rootCause: Publicly exposed vulnerable applications and readily available exploit
+  repositories were combined with an unrestricted agent framework, search APIs, and
+  custom offensive skills.
+mitigation: Patch internet-facing n8n, Langflow, and other exposed applications; detect
+  high-velocity enumeration and automated exploit switching; restrict management interfaces
+  and correlate FOFA-like discovery with exploit telemetry.
+rules: []
+sources:
+- title: 'Unit 42: Chinese-Speaking Threat Actor Harnesses AI Models for Autonomous
+    Cyberattacks'
+  url: https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

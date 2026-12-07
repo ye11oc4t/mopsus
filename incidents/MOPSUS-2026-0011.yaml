@@ -1,0 +1,47 @@
+id: MOPSUS-2026-0011
+title: LLMJacking — Enterprise Cloud and Model Quota Hijacking
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-11-02'
+timeline:
+  discovered: null
+  disclosed: '2026-11-02'
+  patched: null
+  exploited: null
+surface: Cloud IAM / Managed LLM Services
+cves:
+- CVE-2026-40217
+cwes:
+- MITRE T1078
+- MITRE T1496
+components:
+- Cloud service accounts
+- LLM API keys
+- LiteLLM gateways
+- GPU compute
+summary: Mandiant investigated multiple 2026 intrusions in which financially motivated
+  actors stole cloud identities or LLM credentials, enabled model services, and resold
+  or consumed victim quotas; single-day charges exceeded $100,000 and cumulative losses
+  reached $1 million in the most severe cases.
+aiRole: AI services and agentic compute used as the monetized resource after cloud
+  compromise
+quote: The incidents combined stolen identity tokens, unauthorized model enablement,
+  high-volume inference, proxy resale, and—in some environments—agentic workloads
+  for follow-on exploitation.
+quoteSource: Google Threat Intelligence Group / Mandiant, Nov 2, 2026
+rootCause: Exposed or stolen cloud identity tokens and overly broad service-account
+  permissions allowed attackers to enable LLM APIs, create credentials, provision
+  GPU capacity, and in one case escalate LiteLLM Virtual Keys through CVE-2026-40217.
+mitigation: Revoke exposed tokens, rotate cloud and LLM credentials, alert on unauthorized
+  model-service enablement and quota changes, enforce least-privilege service accounts,
+  and patch model gateways such as LiteLLM.
+rules: []
+sources:
+- title: 'GTIG / Mandiant: The Rise of LLMJacking'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

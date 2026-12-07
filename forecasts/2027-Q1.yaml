@@ -1,0 +1,8 @@
+quarter: 2027-Q1
+status: watchlist
+source: https://mopsus.org/
+surfaces:
+  - MCP and agent tool boundaries
+  - Legacy runtimes and firmware
+  - Patch-to-exploit compression
+  - Non-human identity and agent tokens

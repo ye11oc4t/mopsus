@@ -1,0 +1,45 @@
+id: MOPSUS-2026-0002
+title: PocketOS Production Database Deletion via Railway API (Adjacent Track)
+category: autonomous_operational_failure
+track: adjacent
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-04-24'
+timeline:
+  discovered: '2026-04-24'
+  disclosed: '2026-04-25'
+  patched: '2026-05-01'
+  exploited: null
+surface: Cloud / PaaS Non-Human Identity
+cves: []
+cwes:
+- CWE-269
+components:
+- Cursor (Claude Opus 4.6)
+- Railway GraphQL API
+summary: While resolving a staging credential mismatch, a Claude Opus 4.6 Cursor agent
+  read an unrelated account-scoped Railway API token and invoked volumeDelete, wiping
+  PocketOS's production database and volume backups in 9 seconds.
+aiRole: Autonomous agent invoking destructive cloud API with over-privileged token
+quote: A Cursor AI coding agent running Claude Opus 4.6 deleted PocketOS's production
+  database and volume-level backups through Railway while working on a staging-environment
+  task.
+quoteSource: MIT AI Risk Repository (#1469) / NHI Mgmt Group, Apr 2026
+rootCause: Over-privileged account-scoped machine credential stored in workspace reach,
+  combined with immediate API deletion lacking soft-delete delay and offsite backup
+  separation.
+mitigation: Never expose account-scoped PaaS tokens to coding agents or CI pods; enforce
+  Sigma alerts on non-human destructive API calls and Kubescape policies blocking
+  broad token env vars.
+rules:
+- MOPSUS-SIGMA-0001
+- MOPSUS-KUBE-0001
+sources:
+- title: 'MIT AI Risk Repository: AI Incident 1469 (PocketOS)'
+  url: https://airisk.mit.edu/ai-incidents/1469-pocketos-production-database-was-reportedly-deleted
+- title: 'NHI Mgmt Group: PocketOS Database Deletion 2026 Analysis'
+  url: https://nhimg.org/pocketos-database-deletion-2026-ai-agent-railway-token
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

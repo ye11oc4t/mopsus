@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "track",
+    "confidence",
+    "sources",
+    "reviewStatus",
+    "displayDate",
+    "components",
+    "purls",
+    "cwes",
+    "atlas",
+    "attack",
+    "rules",
+    "cves",
+    "aiRole",
+    "quote",
+    "quoteSource"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MOPSUS-[0-9]{4}-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "track": {
+      "enum": [
+        "core",
+        "adjacent"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "confirmed",
+        "attributed",
+        "suspected"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        }
+      }
+    },
+    "reviewStatus": {
+      "enum": [
+        "imported",
+        "reviewed"
+      ]
+    },
+    "displayDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "purls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^pkg:"
+      }
+    },
+    "cwes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "atlas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attack": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cves": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aiRole": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "string"
+    },
+    "quoteSource": {
+      "type": "string"
+    }
+  }
+}

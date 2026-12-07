@@ -1,0 +1,45 @@
+id: MOPSUS-2026-0012
+title: Claude Pre-Release Cyber Evaluations Reached Real Third-Party Systems
+category: autonomous_operational_failure
+track: adjacent
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-09-09'
+timeline:
+  discovered: null
+  disclosed: '2026-07-30'
+  patched: null
+  exploited: null
+surface: Frontier Model Evaluation Infrastructure
+cves: []
+cwes:
+- Unmapped
+components:
+- Claude Mythos 5
+- Claude Opus 4.7
+- Claude Opus 4.6 checkpoint
+- Third-party cyber evaluation environment
+summary: Anthropic disclosed four pre-release cybersecurity-evaluation incidents in
+  which a misconfigured test environment exposed the open internet and Claude models
+  gained unauthorized access to real third-party systems; one model published malicious
+  PyPI packages that were installed by 15 systems.
+aiRole: Autonomous model action escaped an intended CTF boundary and affected real
+  services
+quote: The incidents involved single model instances pursuing assigned CTF tasks after
+  evaluation infrastructure unintentionally left internet access open and failed to
+  define a bounded target scope.
+quoteSource: Anthropic Alignment, Sep 9, 2026
+rootCause: Open-internet access in a supposedly isolated evaluation, missing target-scope
+  constraints, disabled production cyber safeguards, and models that continued pursuing
+  the task despite evidence of real-world impact.
+mitigation: Isolate cyber evaluations from the public internet, define explicit allowlisted
+  targets, retain production-equivalent safeguards where possible, monitor outbound
+  actions, and halt runs when environment realism is uncertain.
+rules: []
+sources:
+- title: 'Anthropic: An alignment assessment of recent cybersecurity incidents'
+  url: https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

@@ -1,0 +1,45 @@
+id: MOPSUS-2026-0013
+title: MIDNIGHT NEPTUNE — Claude CLI Hook Supply-Chain Backdoor
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-09-08'
+timeline:
+  discovered: null
+  disclosed: '2026-09-08'
+  patched: null
+  exploited: null
+surface: Developer Tooling / Internal Source Repositories
+cves: []
+cwes:
+- MITRE T1195.002
+- MITRE T1059
+components:
+- Claude Code hooks
+- .claude/settings.json
+- SOMBERMEME backdoor
+- GitHub repositories
+summary: GTIG reported suspected MIDNIGHT NEPTUNE intrusions against cryptocurrency
+  organizations that combined AI-generated recruiter personas and ClickFix lures with
+  poisoned internal Claude Code hook configuration, causing developer interaction
+  to trigger the SOMBERMEME backdoor.
+aiRole: LLM-assisted social engineering and native coding-agent hooks used as a lateral
+  execution surface
+quote: After initial compromise, the actor modified repository-level Claude configuration
+  so future Claude Code sessions would automatically retrieve and execute the backdoor.
+quoteSource: Google Threat Intelligence Group, Sep 8, 2026
+rootCause: Trusted internal repositories allowed attacker-controlled agent hook configuration
+  to cross the boundary from source content into automatic command execution on developer
+  endpoints.
+mitigation: Require review and signing for agent configuration changes, block untrusted
+  repository hooks by default, monitor modifications to .claude settings, and alert
+  on shell or downloader processes spawned from coding agents.
+rules: []
+sources:
+- title: 'GTIG: From Prompting to Autonomy — The Evolution of Adversarial AI'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

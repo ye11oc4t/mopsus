@@ -1,0 +1,38 @@
+id: MOPSUS-2026-0005
+title: Cursor Desktop Workspace Hook Remote Code Execution
+category: agentic_surface_abuse
+track: core
+confidence: confirmed
+eventType: vulnerability_disclosure
+displayDate: '2026-06-15'
+timeline:
+  discovered: null
+  disclosed: '2026-06-15'
+  patched: '2026-06-15'
+  exploited: null
+surface: Developer IDE / Coding Agent Runtime
+cves:
+- CVE-2026-48124
+cwes:
+- CWE-94
+components:
+- pkg:generic/cursor-desktop@<3.0.0
+summary: Cursor Desktop prior to v3.0.0 executed workspace-defined Claude hook commands
+  from .claude/settings.local.json at agent-turn end without explicit user approval,
+  allowing untrusted repositories to execute local commands.
+aiRole: Agent lifecycle hook abused for workspace-to-host code execution
+quote: The vulnerability allows Cursor Desktop to execute workspace-defined Claude
+  hook commands from .claude/settings.local.json without dedicated user approval.
+quoteSource: SentinelOne Vulnerability Database, Jun 19, 2026
+rootCause: Improper trust boundary between untrusted repository configuration files
+  and host command execution hooks invoked automatically by the IDE agent.
+mitigation: Upgrade Cursor Desktop to v3.0.0 or later and monitor developer endpoints
+  for unexpected shell processes spawned from workspace configuration files.
+rules: []
+sources:
+- title: 'SentinelOne: CVE-2026-48124 Cursor Code Editor RCE'
+  url: https://www.sentinelone.com/vulnerability-database/cve-2026-48124/
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

@@ -1,0 +1,38 @@
+id: MOPSUS-2026-0004
+title: Go MCP SDK Default Localhost DNS Rebinding Bypass
+category: agentic_surface_abuse
+track: core
+confidence: confirmed
+eventType: vulnerability_disclosure
+displayDate: '2026-04-02'
+timeline:
+  discovered: null
+  disclosed: '2026-04-02'
+  patched: '2026-04-02'
+  exploited: null
+surface: MCP & Agent Tool Boundaries
+cves:
+- CVE-2026-34742
+cwes:
+- CWE-350
+components:
+- pkg:golang/github.com/modelcontextprotocol/go-sdk@<1.4.0
+summary: Prior to v1.4.0, the Model Context Protocol Go SDK did not enable DNS rebinding
+  protection by default for localhost HTTP/SSE servers, allowing malicious websites
+  to bypass same-origin policy and invoke local MCP tools.
+aiRole: Local MCP tool server exposed to cross-origin browser invocation
+quote: Prior to version 1.4.0, the Model Context Protocol (MCP) Go SDK does not enable
+  DNS rebinding protection by default for HTTP-based servers.
+quoteSource: NVD CVE-2026-34742, Apr 2, 2026
+rootCause: Missing Host/Origin header validation by default on unauthenticated localhost
+  StreamableHTTPHandler and SSEHandler endpoints.
+mitigation: Upgrade Go MCP SDK to v1.4.0 or later and require explicit authentication
+  plus strict Origin/Host checks on all local HTTP MCP listeners.
+rules: []
+sources:
+- title: 'NVD: CVE-2026-34742'
+  url: https://nvd.nist.gov/vuln/detail/CVE-2026-34742
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

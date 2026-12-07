@@ -1,0 +1,46 @@
+id: MOPSUS-2026-0001
+title: PHP2Shell — Pre-Auth Memory Safety RCE in PHP Core Runtime
+category: ai_discovered_vulnerability
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-10-21'
+timeline:
+  discovered: '2026-08-01'
+  disclosed: '2026-10-20'
+  patched: '2026-10-21'
+  exploited: '2026-10-26'
+surface: Web / Language Runtime (PHP)
+cves:
+- CVE-2026-109618
+- CVE-2026-109619
+cwes:
+- CWE-416
+- CWE-787
+components:
+- pkg:generic/php@5.4-8.5
+summary: 'Researchers from Calif, Wiz, and OpenAI discovered two critical memory safety
+  flaws in PHP 5.4–8.5 (CVSS 4.0: 9.2) using LLM-enabled analysis, allowing pre-auth
+  RCE; added to CISA KEV on Oct 26.'
+aiRole: LLM-assisted hypothesis generation and runtime bug discovery
+quote: The vulnerabilities were discovered with the help of AI in August 2026 and
+  their existence was publicly announced on 20 October 2026.
+quoteSource: Wikipedia / Imperva / GTIG, Oct–Nov 2026
+rootCause: Out-of-memory (OOM) corruption during request parsing (CVE-2026-109618)
+  and stale internal global state persisting across worker reuse (CVE-2026-109619).
+mitigation: Upgrade immediately to PHP 8.5.12, 8.4.27, 8.3.36, or 8.2.35 and rebuild
+  all container images; run passive banner exposure checks to locate unpatched hosts.
+rules:
+- MOPSUS-NUCLEI-0001
+sources:
+- title: 'Wikipedia: PHP2Shell (CVE-2026-109618, CVE-2026-109619)'
+  url: https://en.wikipedia.org/wiki/PHP2Shell
+- title: 'Imperva: PHP2Shell — When PHP Runs Out of Memory at the Wrong Moment'
+  url: https://www.imperva.com/blog/php2shell-vulnerability-updates/
+- title: 'CRACI: PHP2Shell Affected Versions and Remediation'
+  url: https://craci.com/ko/vulnerabilities/php2shell
+reviewStatus: imported
+purls:
+- pkg:generic/php@5.4-8.5
+atlas: []
+attack: []

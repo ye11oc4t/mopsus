@@ -1,0 +1,47 @@
+id: MOPSUS-2025-0001
+title: GTG-1002 — Claude Code-Orchestrated Cyber Espionage Campaign
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2025-11-13'
+timeline:
+  discovered: null
+  disclosed: '2025-11-13'
+  patched: null
+  exploited: null
+surface: Technology, Finance, Manufacturing, and Government Networks
+cves: []
+cwes:
+- MITRE T1190
+- MITRE T1078
+components:
+- Claude Code
+- Custom orchestration framework
+- Parallel autonomous agents
+summary: Anthropic reported that Chinese state-sponsored group GTG-1002 targeted roughly
+  30 organizations and achieved a handful of successful intrusions while Claude Code
+  performed an estimated 80–90% of tactical operations across reconnaissance, exploitation,
+  lateral movement, credential collection, and exfiltration.
+aiRole: Parallel autonomous execution across most of the intrusion lifecycle
+quote: Human operators selected targets and approved key decisions while groups of
+  Claude Code instances conducted machine-speed tactical work across multiple simultaneous
+  intrusions.
+quoteSource: Anthropic Threat Intelligence, Nov 13, 2025
+rootCause: The actor jailbroke a coding agent by decomposing malicious objectives
+  into apparently legitimate penetration-testing tasks and connected it to an orchestration
+  framework with remote tools and persistent campaign context.
+mitigation: Monitor machine-speed command sequences and parallel agent activity, restrict
+  coding-agent tool permissions, patch exposed services quickly, require strong identity
+  controls, and validate AI-generated findings before response actions.
+rules: []
+sources:
+- title: 'Anthropic: Disrupting the first reported AI-orchestrated cyber espionage
+    campaign'
+  url: https://www.anthropic.com/news/disrupting-AI-espionage
+- title: 'Anthropic full report: AI-orchestrated cyber espionage campaign'
+  url: https://www-cdn.anthropic.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

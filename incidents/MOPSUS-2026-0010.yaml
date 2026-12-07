@@ -1,0 +1,38 @@
+id: MOPSUS-2026-0010
+title: AXGATE Red-Team AI-Assisted Vulnerability Discovery via Anthropic CVP
+category: ai_discovered_vulnerability
+track: core
+confidence: confirmed
+eventType: vulnerability_disclosure
+displayDate: '2026-12-01'
+timeline:
+  discovered: null
+  disclosed: '2026-12-01'
+  patched: null
+  exploited: null
+surface: Network Security / Enterprise Software
+cves:
+- CVE-2026-124747
+cwes:
+- Unspecified
+components:
+- Anthropic CVP Red-Team Target
+summary: Security researchers at AXGATE participating in Anthropic's Cyber Verification
+  Program used Claude for adversarial vulnerability analysis, resulting in an officially
+  assigned CVE.
+aiRole: AI-assisted red-team vulnerability discovery
+quote: AXGATE participated as a Red Team in Anthropic's Cyber Verification Program
+  (CVP) using Claude to discover a new vulnerability officially registered as CVE-2026-124747.
+quoteSource: ITDaily, Dec 1, 2026
+rootCause: Complex vulnerability uncovered through iterative adversarial analysis
+  assisted by a frontier LLM during structured red-team verification.
+mitigation: Apply vendor advisories associated with CVE-2026-124747 and incorporate
+  AI-assisted code auditing into pre-release security verification.
+rules: []
+sources:
+- title: 'ITDaily: AXGATE discovers CVE-2026-124747 via Anthropic CVP'
+  url: https://www.itdaily.kr/news/articleView.html?idxno=243333
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

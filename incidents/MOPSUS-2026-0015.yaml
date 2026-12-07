@@ -1,0 +1,46 @@
+id: MOPSUS-2026-0015
+title: PROMPTSPY — Gemini-Directed Android Backdoor Operations
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-05-11'
+timeline:
+  discovered: null
+  disclosed: '2026-05-11'
+  patched: null
+  exploited: null
+surface: Android Accessibility and Mobile UI
+cves: []
+cwes:
+- Unmapped
+components:
+- PROMPTSPY
+- GeminiAutomationAgent
+- Gemini 2.5 Flash Lite
+- Android Accessibility API
+summary: GTIG analyzed PROMPTSPY, an Android backdoor whose GeminiAutomationAgent
+  serializes the visible UI hierarchy, asks a model to choose coordinates and actions,
+  and then performs clicks or swipes; the malware also captured biometric gestures
+  and resisted uninstallation.
+aiRole: Real-time interpretation and autonomous manipulation of the victim device
+  interface
+quote: The backdoor sent the current accessibility hierarchy to a model and parsed
+  structured responses into device gestures, allowing goals to change without rebuilding
+  the payload.
+quoteSource: Google Threat Intelligence Group, May 11, 2026
+rootCause: Abuse of Android accessibility privileges, hardcoded model access, dynamic
+  C2 configuration, and overlay-based interference gave the backdoor a programmable
+  interface-control layer.
+mitigation: Use managed-app allowlists, investigate sideloaded apps requesting accessibility
+  privileges, keep Play Protect enabled, and alert on invisible overlays, unusual
+  accessibility automation, or dynamic model API traffic from mobile endpoints.
+rules: []
+sources:
+- title: 'GTIG: Adversaries Leverage AI for Vulnerability Exploitation and Initial
+    Access'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

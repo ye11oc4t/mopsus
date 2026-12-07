@@ -1,0 +1,42 @@
+id: MOPSUS-2026-0009
+title: LLM-Accelerated Patch-to-Exploit Weaponization and PoC Proliferation
+category: ai_accelerated_exploitation
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-11-16'
+timeline:
+  discovered: '2026-10-21'
+  disclosed: '2026-11-16'
+  patched: null
+  exploited: '2026-10-21'
+surface: Enterprise Web & Perimeter Infrastructure
+cves:
+- CVE-2026-109618
+- CVE-2026-109619
+cwes:
+- Multiple
+components:
+- Patch-diff exploitation workflows
+summary: Google Threat Intelligence Group (GTIG) documented threat actors using AI
+  to turn patches into exploits across hundreds of organizations and noted hundreds
+  of LLM-generated PoCs appearing within days of the Oct 21 PHP2Shell patch.
+aiRole: Accelerated exploit generation and high-volume PoC synthesis
+quote: In the initial days following the official patch, hundreds of claimed but non-functional
+  POCs, likely generated with the help of LLMs, were published.
+quoteSource: Google Cloud GTIG AI Threat Tracker, Nov 16, 2026
+rootCause: Early patch diffs and demo videos combined with LLM code synthesis compress
+  attacker weaponization timelines while flooding defenders with noisy PoCs to triage.
+mitigation: Prioritize CISA KEV and EPSS signals over raw PoC volume, shorten emergency
+  patch SLAs for internet-facing runtimes, and automate passive exposure checks.
+rules:
+- MOPSUS-NUCLEI-0001
+sources:
+- title: 'Google Cloud GTIG: Agentic Threat Activity Crosses a Significant Threshold'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+- title: 'eSecurity Planet: Google Finds AI Tool Turning Security Patches Into Exploits'
+  url: https://www.esecurityplanet.com/artificial-intelligence/news-google-ai-security-patches-exploits/
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

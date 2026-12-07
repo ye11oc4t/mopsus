@@ -1,0 +1,40 @@
+id: MOPSUS-2026-0003
+title: TianoCore EDK II UEFI PXE Buffer Overflow (18-Year-Old Secure Boot Bypass)
+category: ai_discovered_vulnerability
+track: core
+confidence: confirmed
+eventType: vulnerability_disclosure
+displayDate: '2026-10-22'
+timeline:
+  discovered: '2026-05-01'
+  disclosed: '2026-10-22'
+  patched: '2026-10-22'
+  exploited: null
+surface: Firmware / UEFI Network Boot
+cves:
+- CVE-2026-97631
+cwes:
+- CWE-120
+components:
+- pkg:github/tianocore/edk2
+summary: AI models at Google and Anthropic independently discovered an 18-year-old
+  buffer overflow in EDK II's PXE network-boot driver (CVSS 9.5) capable of pre-OS
+  code execution and Secure Boot bypass.
+aiRole: Independent AI-assisted firmware code review
+quote: AI models at Google and Anthropic independently found a critical flaw in EDK
+  II's network-boot code months before its October disclosure.
+quoteSource: The Hacker News, Dec 2, 2026
+rootCause: Broken length calculation dating back to 2008 in the PXE driver allows
+  oversized network error messages to overflow a fixed memory buffer during network
+  boot.
+mitigation: Apply OEM UEFI firmware updates incorporating the October 22, 2026 TianoCore
+  EDK II fix, and isolate PXE boot VLANs from untrusted network segments.
+rules: []
+sources:
+- title: 'The Hacker News: Google and Anthropic AI Found an 18-Year-Old UEFI Flaw'
+  url: https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html
+reviewStatus: imported
+purls:
+- pkg:github/tianocore/edk2
+atlas: []
+attack: []

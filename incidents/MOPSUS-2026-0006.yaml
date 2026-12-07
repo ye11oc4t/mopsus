@@ -1,0 +1,39 @@
+id: MOPSUS-2026-0006
+title: rmcp Rust MCP SDK OAuth Token Impersonation
+category: agentic_surface_abuse
+track: core
+confidence: confirmed
+eventType: vulnerability_disclosure
+displayDate: '2026-09-16'
+timeline:
+  discovered: null
+  disclosed: '2026-09-16'
+  patched: null
+  exploited: null
+surface: MCP & Agent Tool Boundaries
+cves:
+- CVE-2026-63127
+cwes:
+- CWE-287
+components:
+- pkg:cargo/rmcp
+summary: The OAuth implementation in rmcp (Rust MCP SDK used by goose) omitted the
+  RFC 9728 resource field from ResourceServerMetadata, enabling malicious MCP servers
+  to steal legitimate access tokens.
+aiRole: Malicious MCP server impersonating trusted OAuth resources
+quote: The OAuth implementation in rmcp omits the RFC 9728 resource field from ResourceServerMetadata,
+  allowing a malicious MCP server to capture a legitimate access token.
+quoteSource: Red Hat Customer Portal, Sep 16, 2026
+rootCause: Omission of explicit resource binding in OAuth metadata discovery breaks
+  audience verification between MCP clients and legitimate resource servers.
+mitigation: Restrict MCP clients to verified, pinned server allowlists and update
+  rmcp/goose builds once RFC 9728 resource-binding validation is deployed.
+rules: []
+sources:
+- title: 'Red Hat Security: CVE-2026-63127'
+  url: https://access.redhat.com/security/cve/cve-2026-63127
+reviewStatus: imported
+purls:
+- pkg:cargo/rmcp
+atlas: []
+attack: []

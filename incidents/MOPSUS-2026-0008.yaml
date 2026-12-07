@@ -1,0 +1,39 @@
+id: MOPSUS-2026-0008
+title: Autonomous Offensive Agent Campaigns (GTG-50020 / GTG-50029 / PentAGI)
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-09-15'
+timeline:
+  discovered: '2026-06-01'
+  disclosed: '2026-09-15'
+  patched: null
+  exploited: '2026-06-01'
+surface: Enterprise Networks & AI API Credentials
+cves: []
+cwes:
+- T1588
+components:
+- Custom offensive agents
+- PentAGI
+summary: Anthropic Threat Intelligence documented multiple threat actor groups deploying
+  custom autonomous attack frameworks and public offensive agent tools like PentAGI,
+  alongside credential-harvesting proxy resellers (GTG-50021).
+aiRole: Autonomous offensive agent scaffolding in live intrusions
+quote: Multiple groups including GTG-10002 developed and utilized their own autonomous
+  attack frameworks; other groups including GTG-50020 and GTG-50029 leveraged PentAGI.
+quoteSource: Anthropic Threat Intelligence Report, Sep 2026
+rootCause: Proliferation of off-the-shelf offensive agent scaffolding lowers the operational
+  threshold for automated reconnaissance, credential theft, and intrusion execution.
+mitigation: Enforce strict egress monitoring, short-lived credentials, and behavioral
+  anomaly alerts for rapid automated API/CLI sequences; procure LLM API access only
+  via official channels.
+rules: []
+sources:
+- title: 'Anthropic: Detecting and Countering Misuse of AI (September 2026)'
+  url: https://www.anthropic.com/threat-intelligence-report-september-2026
+reviewStatus: imported
+purls: []
+atlas: []
+attack: []

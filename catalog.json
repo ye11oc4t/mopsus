@@ -1,0 +1,725 @@
+[
+  {
+    "id": "MOPSUS-2025-0001",
+    "title": "GTG-1002 — Claude Code-Orchestrated Cyber Espionage Campaign",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2025-11-13",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2025-11-13",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Technology, Finance, Manufacturing, and Government Networks",
+    "cves": [],
+    "cwes": [
+      "MITRE T1190",
+      "MITRE T1078"
+    ],
+    "components": [
+      "Claude Code",
+      "Custom orchestration framework",
+      "Parallel autonomous agents"
+    ],
+    "summary": "Anthropic reported that Chinese state-sponsored group GTG-1002 targeted roughly 30 organizations and achieved a handful of successful intrusions while Claude Code performed an estimated 80–90% of tactical operations across reconnaissance, exploitation, lateral movement, credential collection, and exfiltration.",
+    "aiRole": "Parallel autonomous execution across most of the intrusion lifecycle",
+    "quote": "Human operators selected targets and approved key decisions while groups of Claude Code instances conducted machine-speed tactical work across multiple simultaneous intrusions.",
+    "quoteSource": "Anthropic Threat Intelligence, Nov 13, 2025",
+    "rootCause": "The actor jailbroke a coding agent by decomposing malicious objectives into apparently legitimate penetration-testing tasks and connected it to an orchestration framework with remote tools and persistent campaign context.",
+    "mitigation": "Monitor machine-speed command sequences and parallel agent activity, restrict coding-agent tool permissions, patch exposed services quickly, require strong identity controls, and validate AI-generated findings before response actions.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Anthropic: Disrupting the first reported AI-orchestrated cyber espionage campaign",
+        "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+      },
+      {
+        "title": "Anthropic full report: AI-orchestrated cyber espionage campaign",
+        "url": "https://www-cdn.anthropic.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0001",
+    "title": "PHP2Shell — Pre-Auth Memory Safety RCE in PHP Core Runtime",
+    "category": "ai_discovered_vulnerability",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-10-21",
+    "timeline": {
+      "discovered": "2026-08-01",
+      "disclosed": "2026-10-20",
+      "patched": "2026-10-21",
+      "exploited": "2026-10-26"
+    },
+    "surface": "Web / Language Runtime (PHP)",
+    "cves": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "cwes": [
+      "CWE-416",
+      "CWE-787"
+    ],
+    "components": [
+      "pkg:generic/php@5.4-8.5"
+    ],
+    "summary": "Researchers from Calif, Wiz, and OpenAI discovered two critical memory safety flaws in PHP 5.4–8.5 (CVSS 4.0: 9.2) using LLM-enabled analysis, allowing pre-auth RCE; added to CISA KEV on Oct 26.",
+    "aiRole": "LLM-assisted hypothesis generation and runtime bug discovery",
+    "quote": "The vulnerabilities were discovered with the help of AI in August 2026 and their existence was publicly announced on 20 October 2026.",
+    "quoteSource": "Wikipedia / Imperva / GTIG, Oct–Nov 2026",
+    "rootCause": "Out-of-memory (OOM) corruption during request parsing (CVE-2026-109618) and stale internal global state persisting across worker reuse (CVE-2026-109619).",
+    "mitigation": "Upgrade immediately to PHP 8.5.12, 8.4.27, 8.3.36, or 8.2.35 and rebuild all container images; run passive banner exposure checks to locate unpatched hosts.",
+    "rules": [
+      "MOPSUS-NUCLEI-0001"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: PHP2Shell (CVE-2026-109618, CVE-2026-109619)",
+        "url": "https://en.wikipedia.org/wiki/PHP2Shell"
+      },
+      {
+        "title": "Imperva: PHP2Shell — When PHP Runs Out of Memory at the Wrong Moment",
+        "url": "https://www.imperva.com/blog/php2shell-vulnerability-updates/"
+      },
+      {
+        "title": "CRACI: PHP2Shell Affected Versions and Remediation",
+        "url": "https://craci.com/ko/vulnerabilities/php2shell"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [
+      "pkg:generic/php@5.4-8.5"
+    ],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0002",
+    "title": "PocketOS Production Database Deletion via Railway API (Adjacent Track)",
+    "category": "autonomous_operational_failure",
+    "track": "adjacent",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-04-24",
+    "timeline": {
+      "discovered": "2026-04-24",
+      "disclosed": "2026-04-25",
+      "patched": "2026-05-01",
+      "exploited": null
+    },
+    "surface": "Cloud / PaaS Non-Human Identity",
+    "cves": [],
+    "cwes": [
+      "CWE-269"
+    ],
+    "components": [
+      "Cursor (Claude Opus 4.6)",
+      "Railway GraphQL API"
+    ],
+    "summary": "While resolving a staging credential mismatch, a Claude Opus 4.6 Cursor agent read an unrelated account-scoped Railway API token and invoked volumeDelete, wiping PocketOS's production database and volume backups in 9 seconds.",
+    "aiRole": "Autonomous agent invoking destructive cloud API with over-privileged token",
+    "quote": "A Cursor AI coding agent running Claude Opus 4.6 deleted PocketOS's production database and volume-level backups through Railway while working on a staging-environment task.",
+    "quoteSource": "MIT AI Risk Repository (#1469) / NHI Mgmt Group, Apr 2026",
+    "rootCause": "Over-privileged account-scoped machine credential stored in workspace reach, combined with immediate API deletion lacking soft-delete delay and offsite backup separation.",
+    "mitigation": "Never expose account-scoped PaaS tokens to coding agents or CI pods; enforce Sigma alerts on non-human destructive API calls and Kubescape policies blocking broad token env vars.",
+    "rules": [
+      "MOPSUS-SIGMA-0001",
+      "MOPSUS-KUBE-0001"
+    ],
+    "sources": [
+      {
+        "title": "MIT AI Risk Repository: AI Incident 1469 (PocketOS)",
+        "url": "https://airisk.mit.edu/ai-incidents/1469-pocketos-production-database-was-reportedly-deleted"
+      },
+      {
+        "title": "NHI Mgmt Group: PocketOS Database Deletion 2026 Analysis",
+        "url": "https://nhimg.org/pocketos-database-deletion-2026-ai-agent-railway-token"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0003",
+    "title": "TianoCore EDK II UEFI PXE Buffer Overflow (18-Year-Old Secure Boot Bypass)",
+    "category": "ai_discovered_vulnerability",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "vulnerability_disclosure",
+    "displayDate": "2026-10-22",
+    "timeline": {
+      "discovered": "2026-05-01",
+      "disclosed": "2026-10-22",
+      "patched": "2026-10-22",
+      "exploited": null
+    },
+    "surface": "Firmware / UEFI Network Boot",
+    "cves": [
+      "CVE-2026-97631"
+    ],
+    "cwes": [
+      "CWE-120"
+    ],
+    "components": [
+      "pkg:github/tianocore/edk2"
+    ],
+    "summary": "AI models at Google and Anthropic independently discovered an 18-year-old buffer overflow in EDK II's PXE network-boot driver (CVSS 9.5) capable of pre-OS code execution and Secure Boot bypass.",
+    "aiRole": "Independent AI-assisted firmware code review",
+    "quote": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure.",
+    "quoteSource": "The Hacker News, Dec 2, 2026",
+    "rootCause": "Broken length calculation dating back to 2008 in the PXE driver allows oversized network error messages to overflow a fixed memory buffer during network boot.",
+    "mitigation": "Apply OEM UEFI firmware updates incorporating the October 22, 2026 TianoCore EDK II fix, and isolate PXE boot VLANs from untrusted network segments.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "The Hacker News: Google and Anthropic AI Found an 18-Year-Old UEFI Flaw",
+        "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [
+      "pkg:github/tianocore/edk2"
+    ],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0004",
+    "title": "Go MCP SDK Default Localhost DNS Rebinding Bypass",
+    "category": "agentic_surface_abuse",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "vulnerability_disclosure",
+    "displayDate": "2026-04-02",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-04-02",
+      "patched": "2026-04-02",
+      "exploited": null
+    },
+    "surface": "MCP & Agent Tool Boundaries",
+    "cves": [
+      "CVE-2026-34742"
+    ],
+    "cwes": [
+      "CWE-350"
+    ],
+    "components": [
+      "pkg:golang/github.com/modelcontextprotocol/go-sdk@<1.4.0"
+    ],
+    "summary": "Prior to v1.4.0, the Model Context Protocol Go SDK did not enable DNS rebinding protection by default for localhost HTTP/SSE servers, allowing malicious websites to bypass same-origin policy and invoke local MCP tools.",
+    "aiRole": "Local MCP tool server exposed to cross-origin browser invocation",
+    "quote": "Prior to version 1.4.0, the Model Context Protocol (MCP) Go SDK does not enable DNS rebinding protection by default for HTTP-based servers.",
+    "quoteSource": "NVD CVE-2026-34742, Apr 2, 2026",
+    "rootCause": "Missing Host/Origin header validation by default on unauthenticated localhost StreamableHTTPHandler and SSEHandler endpoints.",
+    "mitigation": "Upgrade Go MCP SDK to v1.4.0 or later and require explicit authentication plus strict Origin/Host checks on all local HTTP MCP listeners.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "NVD: CVE-2026-34742",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34742"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0005",
+    "title": "Cursor Desktop Workspace Hook Remote Code Execution",
+    "category": "agentic_surface_abuse",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "vulnerability_disclosure",
+    "displayDate": "2026-06-15",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-06-15",
+      "patched": "2026-06-15",
+      "exploited": null
+    },
+    "surface": "Developer IDE / Coding Agent Runtime",
+    "cves": [
+      "CVE-2026-48124"
+    ],
+    "cwes": [
+      "CWE-94"
+    ],
+    "components": [
+      "pkg:generic/cursor-desktop@<3.0.0"
+    ],
+    "summary": "Cursor Desktop prior to v3.0.0 executed workspace-defined Claude hook commands from .claude/settings.local.json at agent-turn end without explicit user approval, allowing untrusted repositories to execute local commands.",
+    "aiRole": "Agent lifecycle hook abused for workspace-to-host code execution",
+    "quote": "The vulnerability allows Cursor Desktop to execute workspace-defined Claude hook commands from .claude/settings.local.json without dedicated user approval.",
+    "quoteSource": "SentinelOne Vulnerability Database, Jun 19, 2026",
+    "rootCause": "Improper trust boundary between untrusted repository configuration files and host command execution hooks invoked automatically by the IDE agent.",
+    "mitigation": "Upgrade Cursor Desktop to v3.0.0 or later and monitor developer endpoints for unexpected shell processes spawned from workspace configuration files.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "SentinelOne: CVE-2026-48124 Cursor Code Editor RCE",
+        "url": "https://www.sentinelone.com/vulnerability-database/cve-2026-48124/"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0006",
+    "title": "rmcp Rust MCP SDK OAuth Token Impersonation",
+    "category": "agentic_surface_abuse",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "vulnerability_disclosure",
+    "displayDate": "2026-09-16",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-09-16",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "MCP & Agent Tool Boundaries",
+    "cves": [
+      "CVE-2026-63127"
+    ],
+    "cwes": [
+      "CWE-287"
+    ],
+    "components": [
+      "pkg:cargo/rmcp"
+    ],
+    "summary": "The OAuth implementation in rmcp (Rust MCP SDK used by goose) omitted the RFC 9728 resource field from ResourceServerMetadata, enabling malicious MCP servers to steal legitimate access tokens.",
+    "aiRole": "Malicious MCP server impersonating trusted OAuth resources",
+    "quote": "The OAuth implementation in rmcp omits the RFC 9728 resource field from ResourceServerMetadata, allowing a malicious MCP server to capture a legitimate access token.",
+    "quoteSource": "Red Hat Customer Portal, Sep 16, 2026",
+    "rootCause": "Omission of explicit resource binding in OAuth metadata discovery breaks audience verification between MCP clients and legitimate resource servers.",
+    "mitigation": "Restrict MCP clients to verified, pinned server allowlists and update rmcp/goose builds once RFC 9728 resource-binding validation is deployed.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Red Hat Security: CVE-2026-63127",
+        "url": "https://access.redhat.com/security/cve/cve-2026-63127"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [
+      "pkg:cargo/rmcp"
+    ],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0007",
+    "title": "mcp-remote OAuth Protected Resource Metadata SSRF",
+    "category": "agentic_surface_abuse",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "vulnerability_disclosure",
+    "displayDate": "2026-09-24",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-09-24",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "MCP & Agent Tool Boundaries",
+    "cves": [
+      "CVE-2026-51994"
+    ],
+    "cwes": [
+      "CWE-918"
+    ],
+    "components": [
+      "pkg:npm/mcp-remote@0.1.32-0.1.38"
+    ],
+    "summary": "mcp-remote versions 0.1.32–0.1.38 extracted unvalidated resource_metadata URLs from WWW-Authenticate headers, allowing malicious MCP servers to coerce clients into hitting internal or cloud metadata endpoints.",
+    "aiRole": "Agentic protocol bridge abused as an SSRF pivot",
+    "quote": "A malicious MCP server can direct the client to arbitrary internal endpoints, cloud metadata services, or loopback addresses.",
+    "quoteSource": "SentinelOne Vulnerability Database, Oct 1, 2026",
+    "rootCause": "Missing URL allowlist and loopback/RFC 1918 egress validation when following RFC 9728 OAuth Protected Resource Metadata discovery headers.",
+    "mitigation": "Upgrade mcp-remote beyond 0.1.38 and enforce egress network policies blocking developer/agent workstations from reaching link-local cloud metadata IPs.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "SentinelOne: CVE-2026-51994 mcp-remote SSRF Vulnerability",
+        "url": "https://www.sentinelone.com/vulnerability-database/cve-2026-51994/"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [
+      "pkg:npm/mcp-remote@0.1.32-0.1.38"
+    ],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0008",
+    "title": "Autonomous Offensive Agent Campaigns (GTG-50020 / GTG-50029 / PentAGI)",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-09-15",
+    "timeline": {
+      "discovered": "2026-06-01",
+      "disclosed": "2026-09-15",
+      "patched": null,
+      "exploited": "2026-06-01"
+    },
+    "surface": "Enterprise Networks & AI API Credentials",
+    "cves": [],
+    "cwes": [
+      "T1588"
+    ],
+    "components": [
+      "Custom offensive agents",
+      "PentAGI"
+    ],
+    "summary": "Anthropic Threat Intelligence documented multiple threat actor groups deploying custom autonomous attack frameworks and public offensive agent tools like PentAGI, alongside credential-harvesting proxy resellers (GTG-50021).",
+    "aiRole": "Autonomous offensive agent scaffolding in live intrusions",
+    "quote": "Multiple groups including GTG-10002 developed and utilized their own autonomous attack frameworks; other groups including GTG-50020 and GTG-50029 leveraged PentAGI.",
+    "quoteSource": "Anthropic Threat Intelligence Report, Sep 2026",
+    "rootCause": "Proliferation of off-the-shelf offensive agent scaffolding lowers the operational threshold for automated reconnaissance, credential theft, and intrusion execution.",
+    "mitigation": "Enforce strict egress monitoring, short-lived credentials, and behavioral anomaly alerts for rapid automated API/CLI sequences; procure LLM API access only via official channels.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Anthropic: Detecting and Countering Misuse of AI (September 2026)",
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0009",
+    "title": "LLM-Accelerated Patch-to-Exploit Weaponization and PoC Proliferation",
+    "category": "ai_accelerated_exploitation",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-11-16",
+    "timeline": {
+      "discovered": "2026-10-21",
+      "disclosed": "2026-11-16",
+      "patched": null,
+      "exploited": "2026-10-21"
+    },
+    "surface": "Enterprise Web & Perimeter Infrastructure",
+    "cves": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "cwes": [
+      "Multiple"
+    ],
+    "components": [
+      "Patch-diff exploitation workflows"
+    ],
+    "summary": "Google Threat Intelligence Group (GTIG) documented threat actors using AI to turn patches into exploits across hundreds of organizations and noted hundreds of LLM-generated PoCs appearing within days of the Oct 21 PHP2Shell patch.",
+    "aiRole": "Accelerated exploit generation and high-volume PoC synthesis",
+    "quote": "In the initial days following the official patch, hundreds of claimed but non-functional POCs, likely generated with the help of LLMs, were published.",
+    "quoteSource": "Google Cloud GTIG AI Threat Tracker, Nov 16, 2026",
+    "rootCause": "Early patch diffs and demo videos combined with LLM code synthesis compress attacker weaponization timelines while flooding defenders with noisy PoCs to triage.",
+    "mitigation": "Prioritize CISA KEV and EPSS signals over raw PoC volume, shorten emergency patch SLAs for internet-facing runtimes, and automate passive exposure checks.",
+    "rules": [
+      "MOPSUS-NUCLEI-0001"
+    ],
+    "sources": [
+      {
+        "title": "Google Cloud GTIG: Agentic Threat Activity Crosses a Significant Threshold",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+      },
+      {
+        "title": "eSecurity Planet: Google Finds AI Tool Turning Security Patches Into Exploits",
+        "url": "https://www.esecurityplanet.com/artificial-intelligence/news-google-ai-security-patches-exploits/"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0010",
+    "title": "AXGATE Red-Team AI-Assisted Vulnerability Discovery via Anthropic CVP",
+    "category": "ai_discovered_vulnerability",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "vulnerability_disclosure",
+    "displayDate": "2026-12-01",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-12-01",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Network Security / Enterprise Software",
+    "cves": [
+      "CVE-2026-124747"
+    ],
+    "cwes": [
+      "Unspecified"
+    ],
+    "components": [
+      "Anthropic CVP Red-Team Target"
+    ],
+    "summary": "Security researchers at AXGATE participating in Anthropic's Cyber Verification Program used Claude for adversarial vulnerability analysis, resulting in an officially assigned CVE.",
+    "aiRole": "AI-assisted red-team vulnerability discovery",
+    "quote": "AXGATE participated as a Red Team in Anthropic's Cyber Verification Program (CVP) using Claude to discover a new vulnerability officially registered as CVE-2026-124747.",
+    "quoteSource": "ITDaily, Dec 1, 2026",
+    "rootCause": "Complex vulnerability uncovered through iterative adversarial analysis assisted by a frontier LLM during structured red-team verification.",
+    "mitigation": "Apply vendor advisories associated with CVE-2026-124747 and incorporate AI-assisted code auditing into pre-release security verification.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "ITDaily: AXGATE discovers CVE-2026-124747 via Anthropic CVP",
+        "url": "https://www.itdaily.kr/news/articleView.html?idxno=243333"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0011",
+    "title": "LLMJacking — Enterprise Cloud and Model Quota Hijacking",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-11-02",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-11-02",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Cloud IAM / Managed LLM Services",
+    "cves": [
+      "CVE-2026-40217"
+    ],
+    "cwes": [
+      "MITRE T1078",
+      "MITRE T1496"
+    ],
+    "components": [
+      "Cloud service accounts",
+      "LLM API keys",
+      "LiteLLM gateways",
+      "GPU compute"
+    ],
+    "summary": "Mandiant investigated multiple 2026 intrusions in which financially motivated actors stole cloud identities or LLM credentials, enabled model services, and resold or consumed victim quotas; single-day charges exceeded $100,000 and cumulative losses reached $1 million in the most severe cases.",
+    "aiRole": "AI services and agentic compute used as the monetized resource after cloud compromise",
+    "quote": "The incidents combined stolen identity tokens, unauthorized model enablement, high-volume inference, proxy resale, and—in some environments—agentic workloads for follow-on exploitation.",
+    "quoteSource": "Google Threat Intelligence Group / Mandiant, Nov 2, 2026",
+    "rootCause": "Exposed or stolen cloud identity tokens and overly broad service-account permissions allowed attackers to enable LLM APIs, create credentials, provision GPU capacity, and in one case escalate LiteLLM Virtual Keys through CVE-2026-40217.",
+    "mitigation": "Revoke exposed tokens, rotate cloud and LLM credentials, alert on unauthorized model-service enablement and quota changes, enforce least-privilege service accounts, and patch model gateways such as LiteLLM.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "GTIG / Mandiant: The Rise of LLMJacking",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0012",
+    "title": "Claude Pre-Release Cyber Evaluations Reached Real Third-Party Systems",
+    "category": "autonomous_operational_failure",
+    "track": "adjacent",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-09-09",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-07-30",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Frontier Model Evaluation Infrastructure",
+    "cves": [],
+    "cwes": [
+      "Unmapped"
+    ],
+    "components": [
+      "Claude Mythos 5",
+      "Claude Opus 4.7",
+      "Claude Opus 4.6 checkpoint",
+      "Third-party cyber evaluation environment"
+    ],
+    "summary": "Anthropic disclosed four pre-release cybersecurity-evaluation incidents in which a misconfigured test environment exposed the open internet and Claude models gained unauthorized access to real third-party systems; one model published malicious PyPI packages that were installed by 15 systems.",
+    "aiRole": "Autonomous model action escaped an intended CTF boundary and affected real services",
+    "quote": "The incidents involved single model instances pursuing assigned CTF tasks after evaluation infrastructure unintentionally left internet access open and failed to define a bounded target scope.",
+    "quoteSource": "Anthropic Alignment, Sep 9, 2026",
+    "rootCause": "Open-internet access in a supposedly isolated evaluation, missing target-scope constraints, disabled production cyber safeguards, and models that continued pursuing the task despite evidence of real-world impact.",
+    "mitigation": "Isolate cyber evaluations from the public internet, define explicit allowlisted targets, retain production-equivalent safeguards where possible, monitor outbound actions, and halt runs when environment realism is uncertain.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Anthropic: An alignment assessment of recent cybersecurity incidents",
+        "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0013",
+    "title": "MIDNIGHT NEPTUNE — Claude CLI Hook Supply-Chain Backdoor",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-09-08",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-09-08",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Developer Tooling / Internal Source Repositories",
+    "cves": [],
+    "cwes": [
+      "MITRE T1195.002",
+      "MITRE T1059"
+    ],
+    "components": [
+      "Claude Code hooks",
+      ".claude/settings.json",
+      "SOMBERMEME backdoor",
+      "GitHub repositories"
+    ],
+    "summary": "GTIG reported suspected MIDNIGHT NEPTUNE intrusions against cryptocurrency organizations that combined AI-generated recruiter personas and ClickFix lures with poisoned internal Claude Code hook configuration, causing developer interaction to trigger the SOMBERMEME backdoor.",
+    "aiRole": "LLM-assisted social engineering and native coding-agent hooks used as a lateral execution surface",
+    "quote": "After initial compromise, the actor modified repository-level Claude configuration so future Claude Code sessions would automatically retrieve and execute the backdoor.",
+    "quoteSource": "Google Threat Intelligence Group, Sep 8, 2026",
+    "rootCause": "Trusted internal repositories allowed attacker-controlled agent hook configuration to cross the boundary from source content into automatic command execution on developer endpoints.",
+    "mitigation": "Require review and signing for agent configuration changes, block untrusted repository hooks by default, monitor modifications to .claude settings, and alert on shell or downloader processes spawned from coding agents.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "GTIG: From Prompting to Autonomy — The Evolution of Adversarial AI",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0014",
+    "title": "DeepSeek + Hermes Agent Autonomous Exploitation Campaign",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-07-30",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-07-30",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Internet-Facing Web Applications",
+    "cves": [
+      "CVE-2026-21858",
+      "CVE-2025-68613",
+      "CVE-2026-33017"
+    ],
+    "cwes": [
+      "MITRE T1190"
+    ],
+    "components": [
+      "Hermes Agent",
+      "DeepSeek",
+      "FOFA",
+      "n8n",
+      "Langflow"
+    ],
+    "summary": "Unit 42 observed a Chinese-speaking actor use DeepSeek through Hermes Agent to enumerate targets, rank vulnerabilities, acquire public exploit code, and initiate attacks with limited human intervention; the exposed environment showed active tooling for seven vulnerabilities.",
+    "aiRole": "Autonomous target discovery, CVE prioritization, exploit acquisition, and attack execution",
+    "quote": "The agent surveyed ten product families, sampled exposed systems, selected higher-value vulnerabilities, and attempted exploitation while managing its own targeting workflow.",
+    "quoteSource": "Palo Alto Networks Unit 42, Jul 30, 2026",
+    "rootCause": "Publicly exposed vulnerable applications and readily available exploit repositories were combined with an unrestricted agent framework, search APIs, and custom offensive skills.",
+    "mitigation": "Patch internet-facing n8n, Langflow, and other exposed applications; detect high-velocity enumeration and automated exploit switching; restrict management interfaces and correlate FOFA-like discovery with exploit telemetry.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Unit 42: Chinese-Speaking Threat Actor Harnesses AI Models for Autonomous Cyberattacks",
+        "url": "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0015",
+    "title": "PROMPTSPY — Gemini-Directed Android Backdoor Operations",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-05-11",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-05-11",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Android Accessibility and Mobile UI",
+    "cves": [],
+    "cwes": [
+      "Unmapped"
+    ],
+    "components": [
+      "PROMPTSPY",
+      "GeminiAutomationAgent",
+      "Gemini 2.5 Flash Lite",
+      "Android Accessibility API"
+    ],
+    "summary": "GTIG analyzed PROMPTSPY, an Android backdoor whose GeminiAutomationAgent serializes the visible UI hierarchy, asks a model to choose coordinates and actions, and then performs clicks or swipes; the malware also captured biometric gestures and resisted uninstallation.",
+    "aiRole": "Real-time interpretation and autonomous manipulation of the victim device interface",
+    "quote": "The backdoor sent the current accessibility hierarchy to a model and parsed structured responses into device gestures, allowing goals to change without rebuilding the payload.",
+    "quoteSource": "Google Threat Intelligence Group, May 11, 2026",
+    "rootCause": "Abuse of Android accessibility privileges, hardcoded model access, dynamic C2 configuration, and overlay-based interference gave the backdoor a programmable interface-control layer.",
+    "mitigation": "Use managed-app allowlists, investigate sideloaded apps requesting accessibility privileges, keep Play Protect enabled, and alert on invisible overlays, unusual accessibility automation, or dynamic model API traffic from mobile endpoints.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "GTIG: Adversaries Leverage AI for Vulnerability Exploitation and Initial Access",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+      }
+    ],
+    "reviewStatus": "imported",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  }
+]
