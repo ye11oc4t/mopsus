@@ -1,0 +1,38 @@
+id: MOPSUS-2026-0016
+title: FortiGate intrusions involving commercial AI assistants
+summary: Amazon Threat Intelligence counted more than 600 compromised FortiGate devices
+  in over 55 countries between January 11 and February 18. Investigators linked the
+  campaign to exposed management interfaces, weak passwords and single-factor authentication.
+surface: Internet-facing firewall management
+aiRole: Amazon linked commercial models to planning, tool development and reporting.
+  Its campaign-wide finding does not establish which assistant was used on each device.
+rootCause: Internet-accessible administrative interfaces accepted weak credentials
+  without a second factor.
+mitigation: Restrict administrative access, require MFA and review historical administrator
+  sign-ins.
+category: ai_enabled_attack
+track: core
+confidence: attributed
+eventType: confirmed_incident
+displayDate: '2026-02-20'
+timeline:
+  discovered: null
+  disclosed: '2026-02-20'
+  patched: null
+  exploited: null
+components:
+- FortiGate
+- Commercial AI assistants
+cves: []
+cwes: []
+rules: []
+purls: []
+atlas: []
+attack: []
+quote: AI is used for tool development, attack planning, command generation, and operational
+  reporting across multiple commercial LLM providers
+quoteSource: Amazon Threat Intelligence, February 20, 2026
+sources:
+- title: Amazon Threat Intelligence, February 20, 2026
+  url: https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/
+reviewStatus: reviewed

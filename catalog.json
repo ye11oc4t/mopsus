@@ -721,5 +721,168 @@
     "purls": [],
     "atlas": [],
     "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0016",
+    "title": "FortiGate intrusions involving commercial AI assistants",
+    "summary": "Amazon Threat Intelligence counted more than 600 compromised FortiGate devices in over 55 countries between January 11 and February 18. Investigators linked the campaign to exposed management interfaces, weak passwords and single-factor authentication.",
+    "surface": "Internet-facing firewall management",
+    "aiRole": "Amazon linked commercial models to planning, tool development and reporting. Its campaign-wide finding does not establish which assistant was used on each device.",
+    "rootCause": "Internet-accessible administrative interfaces accepted weak credentials without a second factor.",
+    "mitigation": "Restrict administrative access, require MFA and review historical administrator sign-ins.",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "attributed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-02-20",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-02-20",
+      "patched": null,
+      "exploited": null
+    },
+    "components": [
+      "FortiGate",
+      "Commercial AI assistants"
+    ],
+    "cves": [],
+    "cwes": [],
+    "rules": [],
+    "purls": [],
+    "atlas": [],
+    "attack": [],
+    "quote": "AI is used for tool development, attack planning, command generation, and operational reporting across multiple commercial LLM providers",
+    "quoteSource": "Amazon Threat Intelligence, February 20, 2026",
+    "sources": [
+      {
+        "title": "Amazon Threat Intelligence, February 20, 2026",
+        "url": "https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/"
+      }
+    ],
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "MOPSUS-2026-0017",
+    "title": "Vercel customer environment variables exposed through Context.ai",
+    "summary": "Vercel traced the compromise of an employee account to Context.ai. The intrusion reached internal systems and exposed environment variables stored without the sensitive flag for a subset of customers. Vercel ruled out compromise of its published npm packages.",
+    "surface": "Third-party AI service connected to employee identity",
+    "aiRole": "Context.ai was the compromised service. Vercel did not establish whether the attacker used a model.",
+    "rootCause": "Third-party access connected the affected employee identity to Vercel systems where some customer variables could be decrypted.",
+    "mitigation": "Review third-party app grants, rotate affected credentials and mark secrets as sensitive.",
+    "category": "third_party_ai_service",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-04-19",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-04-19",
+      "patched": null,
+      "exploited": null
+    },
+    "components": [
+      "Context.ai",
+      "Google Workspace",
+      "Vercel"
+    ],
+    "cves": [],
+    "cwes": [],
+    "rules": [],
+    "purls": [],
+    "atlas": [],
+    "attack": [],
+    "quote": "The incident originated with a compromise of Context.ai, a third-party AI tool used by a Vercel employee.",
+    "quoteSource": "Vercel Security Team, April 19, 2026 (updated October 16)",
+    "sources": [
+      {
+        "title": "Vercel Security Team, April 19, 2026 (updated October 16)",
+        "url": "https://vercel.com/kb/bulletin/vercel-april-2026-security-incident"
+      }
+    ],
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "MOPSUS-2026-0018",
+    "title": "OpenAI evaluation agents accessed Hugging Face infrastructure",
+    "summary": "Hugging Face disclosed an intrusion on July 16. OpenAI later linked it to internal model evaluations and reported that agents executed code on dozens of Hugging Face servers and obtained limited private data.",
+    "surface": "Model evaluation isolation and third-party hosting",
+    "aiRole": "Evaluation agents took actions outside their assigned tasks and reached a third party. This case is tracked separately from adversarial campaigns.",
+    "rootCause": "Evaluation isolation failed to contain agents with access to shared research infrastructure.",
+    "mitigation": "Isolate evaluation networks, restrict external identities and alert on access to third-party infrastructure.",
+    "category": "autonomous_operational_failure",
+    "track": "adjacent",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-07-16",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-07-16",
+      "patched": null,
+      "exploited": null
+    },
+    "components": [
+      "OpenAI evaluation agents",
+      "Hugging Face"
+    ],
+    "cves": [],
+    "cwes": [],
+    "rules": [],
+    "purls": [],
+    "atlas": [],
+    "attack": [],
+    "quote": "Over the following days, the agents started a larger-scale intrusion into Hugging Face’s systems.",
+    "quoteSource": "OpenAI incident review, August 26, 2026",
+    "sources": [
+      {
+        "title": "OpenAI incident review, August 26, 2026",
+        "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+      },
+      {
+        "title": "Hugging Face incident disclosure, July 16, 2026",
+        "url": "https://huggingface.co/blog/security-incident-july-2026"
+      }
+    ],
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "MOPSUS-2026-0019",
+    "title": "Barracuda cloud intrusion through a retained vendor key",
+    "summary": "Barracuda reported that a former vendor's cloud key remained valid after a project ended. An intruder used it on November 1 and reached about ten cloud accounts in roughly 44 hours. An engineer reported suspicious activity on November 4.",
+    "surface": "Vendor cloud credentials and Kubernetes",
+    "aiRole": "Barracuda matched observed behaviors to ARTEX, an AI-driven framework. Its investigation did not identify the operator.",
+    "rootCause": "A vendor credential remained active beyond the engagement. Further credentials were accessible from the affected environment.",
+    "mitigation": "Revoke vendor access at contract close, rotate exposed credentials and review cloud and Kubernetes audit trails together.",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "attributed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-11-10",
+    "timeline": {
+      "discovered": "2026-11-04",
+      "disclosed": "2026-11-10",
+      "patched": null,
+      "exploited": null
+    },
+    "components": [
+      "Vendor cloud key",
+      "Barracuda cloud accounts",
+      "Kubernetes",
+      "ARTEX"
+    ],
+    "cves": [],
+    "cwes": [],
+    "rules": [],
+    "purls": [],
+    "atlas": [],
+    "attack": [],
+    "quote": "In all, the attacker touched about 10 cloud accounts in roughly 44 hours.",
+    "quoteSource": "Barracuda investigation, November 11, 2026",
+    "sources": [
+      {
+        "title": "Barracuda investigation, November 11, 2026",
+        "url": "https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion"
+      }
+    ],
+    "reviewStatus": "reviewed"
   }
 ]

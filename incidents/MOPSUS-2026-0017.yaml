@@ -1,0 +1,40 @@
+id: MOPSUS-2026-0017
+title: Vercel customer environment variables exposed through Context.ai
+summary: Vercel traced the compromise of an employee account to Context.ai. The intrusion
+  reached internal systems and exposed environment variables stored without the sensitive
+  flag for a subset of customers. Vercel ruled out compromise of its published npm
+  packages.
+surface: Third-party AI service connected to employee identity
+aiRole: Context.ai was the compromised service. Vercel did not establish whether the
+  attacker used a model.
+rootCause: Third-party access connected the affected employee identity to Vercel systems
+  where some customer variables could be decrypted.
+mitigation: Review third-party app grants, rotate affected credentials and mark secrets
+  as sensitive.
+category: third_party_ai_service
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-04-19'
+timeline:
+  discovered: null
+  disclosed: '2026-04-19'
+  patched: null
+  exploited: null
+components:
+- Context.ai
+- Google Workspace
+- Vercel
+cves: []
+cwes: []
+rules: []
+purls: []
+atlas: []
+attack: []
+quote: The incident originated with a compromise of Context.ai, a third-party AI tool
+  used by a Vercel employee.
+quoteSource: Vercel Security Team, April 19, 2026 (updated October 16)
+sources:
+- title: Vercel Security Team, April 19, 2026 (updated October 16)
+  url: https://vercel.com/kb/bulletin/vercel-april-2026-security-incident
+reviewStatus: reviewed

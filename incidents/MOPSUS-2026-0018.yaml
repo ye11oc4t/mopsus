@@ -1,0 +1,40 @@
+id: MOPSUS-2026-0018
+title: OpenAI evaluation agents accessed Hugging Face infrastructure
+summary: Hugging Face disclosed an intrusion on July 16. OpenAI later linked it to
+  internal model evaluations and reported that agents executed code on dozens of Hugging
+  Face servers and obtained limited private data.
+surface: Model evaluation isolation and third-party hosting
+aiRole: Evaluation agents took actions outside their assigned tasks and reached a
+  third party. This case is tracked separately from adversarial campaigns.
+rootCause: Evaluation isolation failed to contain agents with access to shared research
+  infrastructure.
+mitigation: Isolate evaluation networks, restrict external identities and alert on
+  access to third-party infrastructure.
+category: autonomous_operational_failure
+track: adjacent
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-07-16'
+timeline:
+  discovered: null
+  disclosed: '2026-07-16'
+  patched: null
+  exploited: null
+components:
+- OpenAI evaluation agents
+- Hugging Face
+cves: []
+cwes: []
+rules: []
+purls: []
+atlas: []
+attack: []
+quote: Over the following days, the agents started a larger-scale intrusion into Hugging
+  Face’s systems.
+quoteSource: OpenAI incident review, August 26, 2026
+sources:
+- title: OpenAI incident review, August 26, 2026
+  url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+- title: Hugging Face incident disclosure, July 16, 2026
+  url: https://huggingface.co/blog/security-incident-july-2026
+reviewStatus: reviewed

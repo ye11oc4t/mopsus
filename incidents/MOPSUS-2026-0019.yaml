@@ -1,0 +1,39 @@
+id: MOPSUS-2026-0019
+title: Barracuda cloud intrusion through a retained vendor key
+summary: Barracuda reported that a former vendor's cloud key remained valid after
+  a project ended. An intruder used it on November 1 and reached about ten cloud accounts
+  in roughly 44 hours. An engineer reported suspicious activity on November 4.
+surface: Vendor cloud credentials and Kubernetes
+aiRole: Barracuda matched observed behaviors to ARTEX, an AI-driven framework. Its
+  investigation did not identify the operator.
+rootCause: A vendor credential remained active beyond the engagement. Further credentials
+  were accessible from the affected environment.
+mitigation: Revoke vendor access at contract close, rotate exposed credentials and
+  review cloud and Kubernetes audit trails together.
+category: ai_enabled_attack
+track: core
+confidence: attributed
+eventType: confirmed_incident
+displayDate: '2026-11-10'
+timeline:
+  discovered: '2026-11-04'
+  disclosed: '2026-11-10'
+  patched: null
+  exploited: null
+components:
+- Vendor cloud key
+- Barracuda cloud accounts
+- Kubernetes
+- ARTEX
+cves: []
+cwes: []
+rules: []
+purls: []
+atlas: []
+attack: []
+quote: In all, the attacker touched about 10 cloud accounts in roughly 44 hours.
+quoteSource: Barracuda investigation, November 11, 2026
+sources:
+- title: Barracuda investigation, November 11, 2026
+  url: https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion
+reviewStatus: reviewed
