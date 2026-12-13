@@ -32,14 +32,16 @@
     "track": {
       "enum": [
         "core",
-        "adjacent"
+        "adjacent",
+        "context"
       ]
     },
     "confidence": {
       "enum": [
         "confirmed",
         "attributed",
-        "suspected"
+        "suspected",
+        "unknown"
       ]
     },
     "sources": {

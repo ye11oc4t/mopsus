@@ -1,0 +1,37 @@
+id: MOPSUS-2026-0026
+title: Citrix NetScaler ADC and Gateway intrusions
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-09-29'
+timeline:
+  discovered: null
+  disclosed: '2026-09-29'
+  patched: null
+  exploited: null
+surface: Internet-facing NetScaler appliances
+cves: []
+cwes: []
+components:
+- Citrix NetScaler ADC
+- Citrix NetScaler Gateway
+summary: Mandiant identified in-the-wild exploitation of NetScaler appliances and
+  recovered evidence of post-compromise activity. In one observed intrusion the actor
+  used the compromised appliance to reach the internal network and harvest credentials.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: In at least one observed intrusion
+quoteSource: Defending Against Active Exploitation of Citrix NetScaler ADC and Gateway
+  Appliances
+rootCause: Internet-facing NetScaler appliances
+mitigation: Prioritize vendor updates, preserve appliance logs and review credentials
+  accessible from compromised devices.
+rules: []
+sources:
+- title: Defending Against Active Exploitation of Citrix NetScaler ADC and Gateway
+    Appliances
+  url: https://cloud.google.com/blog/topics/threat-intelligence/defending-against-active-exploitation-of-citrix-netscaler-adc-and-gateway-appliances/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

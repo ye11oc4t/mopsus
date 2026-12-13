@@ -1,0 +1,39 @@
+id: MOPSUS-2026-0021
+title: ARMORY CASTLE intrusion from BeyondTrust to VMware vCenter
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-10-15'
+timeline:
+  discovered: null
+  disclosed: '2026-10-15'
+  patched: null
+  exploited: null
+surface: Remote support appliance and internal virtualization
+cves: []
+cwes: []
+components:
+- BeyondTrust Remote Support
+- VMware vCenter
+summary: Mandiant traced an intrusion from BeyondTrust Remote Support into an internal
+  vCenter server. Responders confirmed unauthorized administrator access and theft
+  of directory data. The November report documents the later stage of the October
+  disclosure.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: additional post-compromise activity involving the exploitation of a vulnerability
+  in VMware vCenter
+quoteSource: ARMORY CASTLE Exploits vSphere
+rootCause: Remote support appliance and internal virtualization
+mitigation: Patch the affected management systems and review changes to virtualization
+  identities and trust settings.
+rules: []
+sources:
+- title: ARMORY CASTLE Exploits vSphere
+  url: https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere/
+- title: ARMORY CASTLE Exploits BeyondTrust
+  url: https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-beyondtrust/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

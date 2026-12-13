@@ -30,7 +30,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate")
     sub.add_parser("export")
-    sub.add_parser("list").add_argument("--track", choices=["core", "adjacent"])
+    sub.add_parser("list").add_argument("--track", choices=["core", "adjacent", "context"])
     sub.add_parser("show").add_argument("id")
     args = parser.parse_args()
     records = load_records()

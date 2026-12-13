@@ -1,0 +1,35 @@
+id: MOPSUS-2026-0027
+title: ShinyHunters mass compromise of Oracle PeopleSoft servers
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-09-25'
+timeline:
+  discovered: null
+  disclosed: '2026-09-25'
+  patched: null
+  exploited: null
+surface: Internet-facing PeopleSoft application servers
+cves: []
+cwes: []
+components:
+- Oracle PeopleSoft
+- WebLogic
+summary: Mandiant documented a renewed PeopleSoft campaign that built on the June
+  activity against educational institutions. Responders identified malicious server-side
+  code deployed on dozens of systems across multiple sectors.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: deploying web shells on dozens of systems globally
+quoteSource: ShinyHunters Renewed Mass Exploitation Campaign Targeting Oracle PeopleSoft
+rootCause: Internet-facing PeopleSoft application servers
+mitigation: Apply Oracle's mitigation and review historical application and host records
+  before restoring affected systems.
+rules: []
+sources:
+- title: ShinyHunters Renewed Mass Exploitation Campaign Targeting Oracle PeopleSoft
+  url: https://cloud.google.com/blog/topics/threat-intelligence/shinyhunters-renewed-mass-exploitation-campaign-targeting-oracle-peoplesoft/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []
