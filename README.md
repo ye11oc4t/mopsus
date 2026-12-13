@@ -30,4 +30,16 @@ The API lists reports in publication order. Use `?source=aws-security&limit=20&o
 
 The queue includes general security research and announcements. Confirm the incident and AI's role against primary disclosures before adding case YAML. Local state persists in `.cti/sources.sqlite3`. Use `--db PATH` before either command to choose another database.
 
+### Review a report
+
+Open [pending reports](http://127.0.0.1:4186/candidates?state=pending), then read the source and the report's revision history. The following example uses placeholders for the report ID, current version and catalog case ID.
+
+```sh
+python cti.py review REPORT_ID --version VERSION --decision linked --case CASE_ID --note "Primary disclosure cited in the case."
+```
+
+Use `linked` for an existing case, `proposed` for a new case worth investigating, or `dismissed` for a feed entry outside the archive's scope. Only `linked` takes a case ID. A decision records the reviewed version and reason locally. Publication still requires a reviewed case YAML.
+
+When feed metadata changes after a decision, the report appears in the [re-review queue](http://127.0.0.1:4186/candidates?state=changed). Open its history to compare field values and prior decisions. A fresh decision clears the re-review flag. The collector compares metadata supplied by the RSS feed, so edits confined to the publisher's full article may require a manual check.
+
 Code is Apache-2.0. Original database curation is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party excerpts retain their source attribution.

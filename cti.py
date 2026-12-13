@@ -20,6 +20,8 @@ FEEDS = {
     "aws-security": "https://aws.amazon.com/blogs/security/feed/",
 }
 MAX_BYTES = 4 * 1024 * 1024
+DECISIONS = ("linked", "proposed", "dismissed")
+QUEUE_STATES = ("pending", "changed", *DECISIONS)
 
 
 class PlainText(HTMLParser):
@@ -64,6 +66,19 @@ def initialize(db):
         CREATE TABLE IF NOT EXISTS polls (
             source TEXT PRIMARY KEY, last_success TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS reviews (
+            id INTEGER PRIMARY KEY, report_id INTEGER NOT NULL, version INTEGER NOT NULL,
+            decision TEXT NOT NULL, case_id TEXT, note TEXT NOT NULL, reviewed TEXT NOT NULL,
+            FOREIGN KEY(report_id, version) REFERENCES revisions(report_id, version)
+        );
+        CREATE INDEX IF NOT EXISTS review_lookup ON reviews(report_id, id);
+        CREATE VIEW IF NOT EXISTS review_queue AS
+            SELECT r.id, r.source, v.version, v.observed, v.metadata, e.case_id, e.version AS reviewed_version,
+                   CASE WHEN e.id IS NULL THEN 'pending' WHEN e.version < v.version THEN 'changed'
+                        ELSE e.decision END AS state
+            FROM reports r JOIN revisions v ON r.id=v.report_id
+            LEFT JOIN reviews e ON e.id=(SELECT max(id) FROM reviews WHERE report_id=r.id)
+            WHERE v.version=(SELECT max(version) FROM revisions WHERE report_id=r.id);
     """)
 
 
@@ -109,14 +124,42 @@ def source_index():
     return result
 
 
+def record_review(db, report_id, version, decision, case_id, note, index):
+    note = note.strip()
+    if not note or decision not in DECISIONS:
+        raise ValueError("Choose a known decision and supply a review note")
+    if decision == "linked":
+        if not any(case_id in refs for refs in index.values()):
+            raise ValueError("Choose an existing catalog case with --case")
+    elif case_id is not None:
+        raise ValueError("--case applies only to linked reports")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        latest, = db.execute("SELECT max(version) FROM revisions WHERE report_id=?", (report_id,)).fetchone()
+        if latest is None:
+            raise ValueError("Unknown report")
+        if version != latest:
+            raise ValueError(f"Report is at version {latest}. Read the latest revision before recording a decision.")
+        last = db.execute("SELECT version, decision, case_id, note FROM reviews WHERE report_id=? "
+                          "ORDER BY id DESC LIMIT 1", (report_id,)).fetchone()
+        if last != (version, decision, case_id, note):
+            db.execute("INSERT INTO reviews(report_id, version, decision, case_id, note, reviewed) "
+                       "VALUES (?, ?, ?, ?, ?, ?)",
+                       (report_id, version, decision, case_id, note, datetime.now(timezone.utc).isoformat()))
+
+
 def query(db, path, params, index):
     if path == "/health":
         return 200, {"candidates": db.execute("SELECT count(*) FROM reports").fetchone()[0],
+                     "by_state": dict(db.execute("SELECT state, count(*) FROM review_queue GROUP BY state")),
                      "last_success_utc": dict(db.execute("SELECT source, last_success FROM polls"))}
     if path == "/":
         return 200, {"service": "Mopsus CTI", "candidates": "/candidates", "health": "/health"}
     if path == "/candidates":
         source = params.get("source", [None])[0]
+        state = params.get("state", [None])[0]
+        if state is not None and state not in QUEUE_STATES:
+            return 400, {"error": "Unknown review state"}
         if source is not None and source not in FEEDS:
             return 400, {"error": "Unknown source"}
         try:
@@ -127,17 +170,16 @@ def query(db, path, params, index):
         except ValueError:
             return 400, {"error": "Expected limit 1–200 and nonnegative offset"}
         rows = db.execute("""
-            SELECT r.id, r.source, v.version, v.observed, v.metadata FROM reports r
-            JOIN revisions v ON r.id=v.report_id
-            WHERE v.version=(SELECT max(version) FROM revisions WHERE report_id=r.id)
-              AND (? IS NULL OR r.source=?)
-            ORDER BY json_extract(v.metadata, '$.published') DESC, r.id DESC LIMIT ? OFFSET ?
-        """, (source, source, limit, offset))
+            SELECT id, source, version, observed, metadata, state, case_id, reviewed_version FROM review_queue
+            WHERE (? IS NULL OR source=?) AND (? IS NULL OR state=?)
+            ORDER BY json_extract(metadata, '$.published') DESC, id DESC LIMIT ? OFFSET ?
+        """, (source, source, state, state, limit, offset))
         items = []
-        for rid, feed, version, observed, metadata in rows:
+        for rid, feed, version, observed, metadata, state, case_id, reviewed_version in rows:
             data = json.loads(metadata)
             matches = index.get(data["url"].rstrip("/"), ())
-            items.append(dict(id=rid, source=feed, version=version, observed=observed,
+            items.append(dict(id=rid, source=feed, version=version, observed=observed, state=state,
+                              reviewed_case=case_id, reviewed_version=reviewed_version,
                               catalog_refs=sorted(matches), history=f"/candidates/{rid}", **data))
         return 200, {"items": items}
     parts = path.split("/")
@@ -145,9 +187,20 @@ def query(db, path, params, index):
         rid = int(parts[2])
         rows = db.execute("SELECT version, observed, metadata FROM revisions WHERE report_id=? ORDER BY version",
                           (rid,))
-        history = [dict(version=v, observed=t, **json.loads(m)) for v, t, m in rows]
+        history = []
+        previous = {}
+        for version, observed, metadata in rows:
+            current = json.loads(metadata)
+            changes = {k: {"before": previous.get(k), "after": value} for k, value in current.items()
+                       if previous and previous.get(k) != value}
+            history.append(dict(version=version, observed=observed, changes=changes, **current))
+            previous = current
         if history:
-            return 200, {"id": rid, "revisions": history}
+            reviews = db.execute("SELECT version, decision, case_id, note, reviewed FROM reviews "
+                                 "WHERE report_id=? ORDER BY id", (rid,))
+            return 200, {"id": rid, "revisions": history,
+                         "reviews": [dict(version=v, decision=d, case_id=c, note=n, reviewed=t)
+                                     for v, d, c, n, t in reviews]}
     return 404, {"error": "Not found"}
 
 
@@ -178,12 +231,24 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     collect = commands.add_parser("collect", help="Fetch the current RSS entries")
     collect.add_argument("--source", choices=FEEDS)
+    review = commands.add_parser("review", help="Record an editorial decision on a specific feed revision")
+    review.add_argument("report_id", type=int)
+    review.add_argument("--version", required=True, type=int)
+    review.add_argument("--decision", required=True, choices=DECISIONS)
+    review.add_argument("--case", dest="case_id")
+    review.add_argument("--note", required=True)
     commands.add_parser("serve", help="Start the local read-only API").add_argument("--port", type=int, default=4186)
     args = parser.parse_args()
     args.db.parent.mkdir(parents=True, exist_ok=True)
     failed = False
     with closing(sqlite3.connect(args.db, timeout=60)) as db:
         initialize(db)
+        if args.command == "review":
+            try:
+                record_review(db, args.report_id, args.version, args.decision, args.case_id, args.note, source_index())
+            except ValueError as exc:
+                parser.error(str(exc))
+            print(f"Recorded {args.decision} for report {args.report_id}, version {args.version}")
         if args.command == "collect":
             for feed in ([args.source] if args.source else FEEDS):
                 try:
