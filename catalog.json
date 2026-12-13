@@ -884,5 +884,524 @@
       }
     ],
     "reviewStatus": "reviewed"
+  },
+  {
+    "id": "MOPSUS-2026-0020",
+    "title": "PLUME CASTLE intrusions across edge appliances and Windows servers",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-12-10",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-12-10",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Internet-facing NetScaler and SharePoint",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Citrix NetScaler",
+      "Microsoft SharePoint",
+      "Windows"
+    ],
+    "summary": "Mandiant investigated months-long intrusions affecting telecom, aerospace and other organizations in North America and Europe. It documented persistence on NetScaler appliances, access to internal Windows systems and intellectual-property theft from select targets.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "intellectual property from select targets",
+    "quoteSource": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+    "rootCause": "Internet-facing NetScaler and SharePoint",
+    "mitigation": "Review edge appliances and Windows incident telemetry together. Use vendor recovery guidance for devices with suspected persistence.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0021",
+    "title": "ARMORY CASTLE intrusion from BeyondTrust to VMware vCenter",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-10-15",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-10-15",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Remote support appliance and internal virtualization",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "BeyondTrust Remote Support",
+      "VMware vCenter"
+    ],
+    "summary": "Mandiant traced an intrusion from BeyondTrust Remote Support into an internal vCenter server. Responders confirmed unauthorized administrator access and theft of directory data. The November report documents the later stage of the October disclosure.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "additional post-compromise activity involving the exploitation of a vulnerability in VMware vCenter",
+    "quoteSource": "ARMORY CASTLE Exploits vSphere",
+    "rootCause": "Remote support appliance and internal virtualization",
+    "mitigation": "Patch the affected management systems and review changes to virtualization identities and trust settings.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "ARMORY CASTLE Exploits vSphere",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere/"
+      },
+      {
+        "title": "ARMORY CASTLE Exploits BeyondTrust",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-beyondtrust/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0022",
+    "title": "COLD RELIC linked intrusions at two US organizations",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-11-17",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-11-17",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Cloud identities and organizational impersonation",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Enterprise cloud identity",
+      "Cloud productivity services"
+    ],
+    "summary": "Mandiant investigated a 2026 compromise at a US organization linked to information stolen from a different US organization in late 2025. Investigators traced the later operation to impersonation informed by stolen organizational data.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "Mandiant investigated a subsequent COLD RELIC intrusion at a second US-based organization",
+    "quoteSource": "COLD RELIC: A Case Study in Impersonation and Compromise",
+    "rootCause": "Cloud identities and organizational impersonation",
+    "mitigation": "Use phishing-resistant MFA and review sign-in and session histories when a trusted contact reports compromise.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "COLD RELIC: A Case Study in Impersonation and Compromise",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0023",
+    "title": "XCPE botnet implanted in Android set-top box firmware",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-11-02",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-11-02",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Preinstalled Android device firmware",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Android set-top boxes",
+      "OEM firmware"
+    ],
+    "summary": "Google and industry partners disrupted a botnet that enrolled more than 1.3 million set-top boxes. Google found the backdoor built into firmware across multiple models and brands, with affected devices used for services including ad fraud and residential proxy traffic.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "enrolled more than 1.3 million set-top boxes into a botnet",
+    "quoteSource": "Shutting the Door on the XCPE Botnet",
+    "rootCause": "Preinstalled Android device firmware",
+    "mitigation": "Inventory affected models and isolate suspect devices pending vendor recovery or replacement.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Shutting the Door on the XCPE Botnet",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/shutting-the-door-on-the-xcpe-botnet/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0024",
+    "title": "ARTEX-assisted intrusion into a Weaver OA server",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "confirmed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-10-30",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-10-30",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Authenticated access to an internet-facing application",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "ARTEX",
+      "Weaver OA",
+      "Linux"
+    ],
+    "summary": "GTIG described an incident in which an operator supplied valid credentials to ARTEX. The agent accessed an internet-facing Weaver OA server and obtained partial command execution.",
+    "aiRole": "GTIG observed the AI framework acting with credentials supplied by the operator. How those credentials were obtained was not disclosed.",
+    "quote": "ARTEX was able to achieve partial command-execution",
+    "quoteSource": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+    "rootCause": "Authenticated access to an internet-facing application",
+    "mitigation": "Restrict external access and audit authenticated application activity and host execution records.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0025",
+    "title": "UNC7017 tampering with AOMEI and EaseUS update infrastructure",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-10-15",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-10-15",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Software update distribution",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "AOMEI Backupper",
+      "EaseUS Todo Backup"
+    ],
+    "summary": "Mandiant documented repeated short-lived manipulation of AOMEI update infrastructure and identified downstream organizations across multiple countries. A November 30 update attributed corroborated compromise activity involving EaseUS Todo Backup to the same cluster.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "impacted organizations spanned diverse sectors",
+    "quoteSource": "Investigating Ephemeral Supply Chain Tampering",
+    "rootCause": "Software update distribution",
+    "mitigation": "Verify update integrity and correlate endpoint activity with historical update-delivery logs.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Investigating Ephemeral Supply Chain Tampering",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ephemeral-supply-chain-tampering/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0026",
+    "title": "Citrix NetScaler ADC and Gateway intrusions",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-09-29",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-09-29",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Internet-facing NetScaler appliances",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Citrix NetScaler ADC",
+      "Citrix NetScaler Gateway"
+    ],
+    "summary": "Mandiant identified in-the-wild exploitation of NetScaler appliances and recovered evidence of post-compromise activity. In one observed intrusion the actor used the compromised appliance to reach the internal network and harvest credentials.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "In at least one observed intrusion",
+    "quoteSource": "Defending Against Active Exploitation of Citrix NetScaler ADC and Gateway Appliances",
+    "rootCause": "Internet-facing NetScaler appliances",
+    "mitigation": "Prioritize vendor updates, preserve appliance logs and review credentials accessible from compromised devices.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Defending Against Active Exploitation of Citrix NetScaler ADC and Gateway Appliances",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/defending-against-active-exploitation-of-citrix-netscaler-adc-and-gateway-appliances/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0027",
+    "title": "ShinyHunters mass compromise of Oracle PeopleSoft servers",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-09-25",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-09-25",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Internet-facing PeopleSoft application servers",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Oracle PeopleSoft",
+      "WebLogic"
+    ],
+    "summary": "Mandiant documented a renewed PeopleSoft campaign that built on the June activity against educational institutions. Responders identified malicious server-side code deployed on dozens of systems across multiple sectors.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "deploying web shells on dozens of systems globally",
+    "quoteSource": "ShinyHunters Renewed Mass Exploitation Campaign Targeting Oracle PeopleSoft",
+    "rootCause": "Internet-facing PeopleSoft application servers",
+    "mitigation": "Apply Oracle's mitigation and review historical application and host records before restoring affected systems.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "ShinyHunters Renewed Mass Exploitation Campaign Targeting Oracle PeopleSoft",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/shinyhunters-renewed-mass-exploitation-campaign-targeting-oracle-peoplesoft/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0028",
+    "title": "BREEZE COMET compromises targeting Brazilian payment systems",
+    "category": "ai_enabled_attack",
+    "track": "core",
+    "confidence": "attributed",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-09-01",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-09-01",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Enterprise endpoints and payment infrastructure",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Brazilian payment infrastructure",
+      "Enterprise endpoints"
+    ],
+    "summary": "Mandiant investigated compromises affecting Brazilian financial services, retail and e-commerce organizations. Investigators documented access to payment environments and evidence of generative AI-assisted malware development.",
+    "aiRole": "Mandiant reported evidence of model assistance in malware development. It did not establish an AI role in obtaining access or executing transfers.",
+    "quote": "a string of compromises affecting Brazilian financial services, retail, and eCommerce organizations",
+    "quoteSource": "Financially Motivated Threat Actor BREEZE COMET Targets Brazil",
+    "rootCause": "Enterprise endpoints and payment infrastructure",
+    "mitigation": "Separate payment infrastructure from general endpoints and audit high-risk transfer permissions.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Financially Motivated Threat Actor BREEZE COMET Targets Brazil",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0029",
+    "title": "Corporate source code theft investigated with agentic review",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-08-18",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-08-18",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Corporate source repositories",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Corporate code repositories",
+      "Mandiant AVDH"
+    ],
+    "summary": "Mandiant reported an incident response engagement involving stolen corporate source repositories. Investigators used an agentic review tool on the exposed code and reported finding more than 100 critical vulnerabilities in two days. The entry point and victim were undisclosed.",
+    "aiRole": "Incident responders used AI to review stolen code. The source did not disclose attacker AI use.",
+    "quote": "a recent incident response investigation involving stolen corporate repositories",
+    "quoteSource": "Staying Ahead of Adversarial AI Through Agentic Source Code Review",
+    "rootCause": "Corporate source repositories",
+    "mitigation": "Rotate secrets accessible from exposed repositories and review repository access logs.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Staying Ahead of Adversarial AI Through Agentic Source Code Review",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/staying-ahead-of-adversarial-ai-through-agentic-source-code-review/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0030",
+    "title": "UNC6671 help-desk impersonation and SaaS data theft",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-08-06",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-08-06",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Enterprise identities and SaaS sessions",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Microsoft 365",
+      "Okta"
+    ],
+    "summary": "GTIG documented intrusions involving help-desk impersonation, stolen authentication sessions and data theft from enterprise SaaS. Its investigation linked activity under multiple extortion brands to UNC6671.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "actively conducting compromises leading to data theft extortion",
+    "quoteSource": "UNC6671 Rebrands: Multi-Brand Vishing Extortion Targets Financial Services and Enterprise Cloud Environments",
+    "rootCause": "Enterprise identities and SaaS sessions",
+    "mitigation": "Require phishing-resistant authentication and monitor risky sessions and bulk exports.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "UNC6671 Rebrands: Multi-Brand Vishing Extortion Targets Financial Services and Enterprise Cloud Environments",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0031",
+    "title": "TeamPCP compromises across open-source package ecosystems",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-07-30",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-07-30",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "Open-source build and package publishing systems",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "PyPI",
+      "npm",
+      "Docker Hub",
+      "GitHub Actions"
+    ],
+    "summary": "GTIG documented a February–May campaign compromising packages across PyPI, npm and Docker Hub, with credential theft affecting downstream environments. Responders observed attempts to pivot from compromised AI software into broader networks.",
+    "aiRole": "AI software was among the compromised dependencies. Attacker model use was not established.",
+    "quote": "conducted extensive open source supply chain compromises targeting ecosystems like PyPI, npm, and Docker Hub",
+    "quoteSource": "Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise",
+    "rootCause": "Open-source build and package publishing systems",
+    "mitigation": "Review package provenance and rotate credentials reachable from affected build environments.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/mitigation-guidance-for-supply-chain-compromise/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
+  },
+  {
+    "id": "MOPSUS-2026-0032",
+    "title": "Axios npm package supply-chain compromise",
+    "category": "context_incident",
+    "track": "context",
+    "confidence": "unknown",
+    "eventType": "confirmed_incident",
+    "displayDate": "2026-03-31",
+    "timeline": {
+      "discovered": null,
+      "disclosed": "2026-03-31",
+      "patched": null,
+      "exploited": null
+    },
+    "surface": "npm maintainer account and package distribution",
+    "cves": [],
+    "cwes": [],
+    "components": [
+      "Axios",
+      "npm"
+    ],
+    "summary": "The Axios maintainer disclosed that an attacker used their compromised account to publish two malicious npm releases. GTIG supported affected customers across 15 or more sectors and 13 countries.",
+    "aiRole": "Attacker use of AI is unverified in the cited investigation.",
+    "quote": "GTIG supported customers in at least 15 industry verticals and 13 different countries affected by this incident.",
+    "quoteSource": "Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise",
+    "rootCause": "npm maintainer account and package distribution",
+    "mitigation": "Remove affected versions, investigate installs and rotate credentials from affected build or runtime environments.",
+    "rules": [],
+    "sources": [
+      {
+        "title": "Axios maintainer postmortem",
+        "url": "https://github.com/axios/axios/issues/10636"
+      },
+      {
+        "title": "Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/mitigation-guidance-for-supply-chain-compromise/"
+      }
+    ],
+    "reviewStatus": "reviewed",
+    "purls": [],
+    "atlas": [],
+    "attack": []
   }
 ]

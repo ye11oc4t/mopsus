@@ -1,0 +1,37 @@
+id: MOPSUS-2026-0024
+title: ARTEX-assisted intrusion into a Weaver OA server
+category: ai_enabled_attack
+track: core
+confidence: confirmed
+eventType: confirmed_incident
+displayDate: '2026-10-30'
+timeline:
+  discovered: null
+  disclosed: '2026-10-30'
+  patched: null
+  exploited: null
+surface: Authenticated access to an internet-facing application
+cves: []
+cwes: []
+components:
+- ARTEX
+- Weaver OA
+- Linux
+summary: GTIG described an incident in which an operator supplied valid credentials
+  to ARTEX. The agent accessed an internet-facing Weaver OA server and obtained partial
+  command execution.
+aiRole: GTIG observed the AI framework acting with credentials supplied by the operator.
+  How those credentials were obtained was not disclosed.
+quote: ARTEX was able to achieve partial command-execution
+quoteSource: 'ARTEX and Friends: Enter Agentic Offensive Frameworks'
+rootCause: Authenticated access to an internet-facing application
+mitigation: Restrict external access and audit authenticated application activity
+  and host execution records.
+rules: []
+sources:
+- title: 'ARTEX and Friends: Enter Agentic Offensive Frameworks'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

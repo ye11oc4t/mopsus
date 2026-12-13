@@ -1,0 +1,37 @@
+id: MOPSUS-2026-0029
+title: Corporate source code theft investigated with agentic review
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-08-18'
+timeline:
+  discovered: null
+  disclosed: '2026-08-18'
+  patched: null
+  exploited: null
+surface: Corporate source repositories
+cves: []
+cwes: []
+components:
+- Corporate code repositories
+- Mandiant AVDH
+summary: Mandiant reported an incident response engagement involving stolen corporate
+  source repositories. Investigators used an agentic review tool on the exposed code
+  and reported finding more than 100 critical vulnerabilities in two days. The entry
+  point and victim were undisclosed.
+aiRole: Incident responders used AI to review stolen code. The source did not disclose
+  attacker AI use.
+quote: a recent incident response investigation involving stolen corporate repositories
+quoteSource: Staying Ahead of Adversarial AI Through Agentic Source Code Review
+rootCause: Corporate source repositories
+mitigation: Rotate secrets accessible from exposed repositories and review repository
+  access logs.
+rules: []
+sources:
+- title: Staying Ahead of Adversarial AI Through Agentic Source Code Review
+  url: https://cloud.google.com/blog/topics/threat-intelligence/staying-ahead-of-adversarial-ai-through-agentic-source-code-review/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

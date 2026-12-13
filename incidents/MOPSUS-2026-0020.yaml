@@ -1,0 +1,39 @@
+id: MOPSUS-2026-0020
+title: PLUME CASTLE intrusions across edge appliances and Windows servers
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-12-10'
+timeline:
+  discovered: null
+  disclosed: '2026-12-10'
+  patched: null
+  exploited: null
+surface: Internet-facing NetScaler and SharePoint
+cves: []
+cwes: []
+components:
+- Citrix NetScaler
+- Microsoft SharePoint
+- Windows
+summary: Mandiant investigated months-long intrusions affecting telecom, aerospace
+  and other organizations in North America and Europe. It documented persistence on
+  NetScaler appliances, access to internal Windows systems and intellectual-property
+  theft from select targets.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: intellectual property from select targets
+quoteSource: 'From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys
+  FLASHHILL Bootkit and COLDSTART Memory-Only Framework'
+rootCause: Internet-facing NetScaler and SharePoint
+mitigation: Review edge appliances and Windows incident telemetry together. Use vendor
+  recovery guidance for devices with suspected persistence.
+rules: []
+sources:
+- title: 'From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys
+    FLASHHILL Bootkit and COLDSTART Memory-Only Framework'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

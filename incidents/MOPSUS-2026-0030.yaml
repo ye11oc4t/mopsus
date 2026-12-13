@@ -1,0 +1,37 @@
+id: MOPSUS-2026-0030
+title: UNC6671 help-desk impersonation and SaaS data theft
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-08-06'
+timeline:
+  discovered: null
+  disclosed: '2026-08-06'
+  patched: null
+  exploited: null
+surface: Enterprise identities and SaaS sessions
+cves: []
+cwes: []
+components:
+- Microsoft 365
+- Okta
+summary: GTIG documented intrusions involving help-desk impersonation, stolen authentication
+  sessions and data theft from enterprise SaaS. Its investigation linked activity
+  under multiple extortion brands to UNC6671.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: actively conducting compromises leading to data theft extortion
+quoteSource: 'UNC6671 Rebrands: Multi-Brand Vishing Extortion Targets Financial Services
+  and Enterprise Cloud Environments'
+rootCause: Enterprise identities and SaaS sessions
+mitigation: Require phishing-resistant authentication and monitor risky sessions and
+  bulk exports.
+rules: []
+sources:
+- title: 'UNC6671 Rebrands: Multi-Brand Vishing Extortion Targets Financial Services
+    and Enterprise Cloud Environments'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

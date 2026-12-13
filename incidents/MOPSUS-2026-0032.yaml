@@ -1,0 +1,38 @@
+id: MOPSUS-2026-0032
+title: Axios npm package supply-chain compromise
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-03-31'
+timeline:
+  discovered: null
+  disclosed: '2026-03-31'
+  patched: null
+  exploited: null
+surface: npm maintainer account and package distribution
+cves: []
+cwes: []
+components:
+- Axios
+- npm
+summary: The Axios maintainer disclosed that an attacker used their compromised account
+  to publish two malicious npm releases. GTIG supported affected customers across
+  15 or more sectors and 13 countries.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: GTIG supported customers in at least 15 industry verticals and 13 different
+  countries affected by this incident.
+quoteSource: 'Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise'
+rootCause: npm maintainer account and package distribution
+mitigation: Remove affected versions, investigate installs and rotate credentials
+  from affected build or runtime environments.
+rules: []
+sources:
+- title: Axios maintainer postmortem
+  url: https://github.com/axios/axios/issues/10636
+- title: 'Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/mitigation-guidance-for-supply-chain-compromise/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

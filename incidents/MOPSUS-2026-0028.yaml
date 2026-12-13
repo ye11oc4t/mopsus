@@ -1,0 +1,37 @@
+id: MOPSUS-2026-0028
+title: BREEZE COMET compromises targeting Brazilian payment systems
+category: ai_enabled_attack
+track: core
+confidence: attributed
+eventType: confirmed_incident
+displayDate: '2026-09-01'
+timeline:
+  discovered: null
+  disclosed: '2026-09-01'
+  patched: null
+  exploited: null
+surface: Enterprise endpoints and payment infrastructure
+cves: []
+cwes: []
+components:
+- Brazilian payment infrastructure
+- Enterprise endpoints
+summary: Mandiant investigated compromises affecting Brazilian financial services,
+  retail and e-commerce organizations. Investigators documented access to payment
+  environments and evidence of generative AI-assisted malware development.
+aiRole: Mandiant reported evidence of model assistance in malware development. It
+  did not establish an AI role in obtaining access or executing transfers.
+quote: a string of compromises affecting Brazilian financial services, retail, and
+  eCommerce organizations
+quoteSource: Financially Motivated Threat Actor BREEZE COMET Targets Brazil
+rootCause: Enterprise endpoints and payment infrastructure
+mitigation: Separate payment infrastructure from general endpoints and audit high-risk
+  transfer permissions.
+rules: []
+sources:
+- title: Financially Motivated Threat Actor BREEZE COMET Targets Brazil
+  url: https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

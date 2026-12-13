@@ -1,0 +1,39 @@
+id: MOPSUS-2026-0031
+title: TeamPCP compromises across open-source package ecosystems
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-07-30'
+timeline:
+  discovered: null
+  disclosed: '2026-07-30'
+  patched: null
+  exploited: null
+surface: Open-source build and package publishing systems
+cves: []
+cwes: []
+components:
+- PyPI
+- npm
+- Docker Hub
+- GitHub Actions
+summary: GTIG documented a February–May campaign compromising packages across PyPI,
+  npm and Docker Hub, with credential theft affecting downstream environments. Responders
+  observed attempts to pivot from compromised AI software into broader networks.
+aiRole: AI software was among the compromised dependencies. Attacker model use was
+  not established.
+quote: conducted extensive open source supply chain compromises targeting ecosystems
+  like PyPI, npm, and Docker Hub
+quoteSource: 'Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise'
+rootCause: Open-source build and package publishing systems
+mitigation: Review package provenance and rotate credentials reachable from affected
+  build environments.
+rules: []
+sources:
+- title: 'Batten Down Your Packages: Mitigation Guidance for Supply Chain Compromise'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/mitigation-guidance-for-supply-chain-compromise/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

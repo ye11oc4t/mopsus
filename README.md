@@ -2,6 +2,8 @@
 
 Incident data for the [Mopsus casebook](https://mopsus.org/). Edit one YAML file in `incidents/` per record. This first snapshot imports the existing casebook. Its attribution tiers come from the source records. `reviewStatus: imported` means an independent quote and source review is pending.
 
+The `context` track contains documented compromises with unverified attacker AI use. It includes cases where AI was the affected software or was used by responders. In these records, `confidence: unknown` refers to attacker AI attribution. The archived compromise is documented in the linked sources.
+
 ## Local use
 
 ```sh

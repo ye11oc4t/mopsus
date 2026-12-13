@@ -1,0 +1,36 @@
+id: MOPSUS-2026-0025
+title: UNC7017 tampering with AOMEI and EaseUS update infrastructure
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-10-15'
+timeline:
+  discovered: null
+  disclosed: '2026-10-15'
+  patched: null
+  exploited: null
+surface: Software update distribution
+cves: []
+cwes: []
+components:
+- AOMEI Backupper
+- EaseUS Todo Backup
+summary: Mandiant documented repeated short-lived manipulation of AOMEI update infrastructure
+  and identified downstream organizations across multiple countries. A November 30
+  update attributed corroborated compromise activity involving EaseUS Todo Backup
+  to the same cluster.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: impacted organizations spanned diverse sectors
+quoteSource: Investigating Ephemeral Supply Chain Tampering
+rootCause: Software update distribution
+mitigation: Verify update integrity and correlate endpoint activity with historical
+  update-delivery logs.
+rules: []
+sources:
+- title: Investigating Ephemeral Supply Chain Tampering
+  url: https://cloud.google.com/blog/topics/threat-intelligence/investigating-ephemeral-supply-chain-tampering/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []

@@ -1,0 +1,36 @@
+id: MOPSUS-2026-0022
+title: COLD RELIC linked intrusions at two US organizations
+category: context_incident
+track: context
+confidence: unknown
+eventType: confirmed_incident
+displayDate: '2026-11-17'
+timeline:
+  discovered: null
+  disclosed: '2026-11-17'
+  patched: null
+  exploited: null
+surface: Cloud identities and organizational impersonation
+cves: []
+cwes: []
+components:
+- Enterprise cloud identity
+- Cloud productivity services
+summary: Mandiant investigated a 2026 compromise at a US organization linked to information
+  stolen from a different US organization in late 2025. Investigators traced the later
+  operation to impersonation informed by stolen organizational data.
+aiRole: Attacker use of AI is unverified in the cited investigation.
+quote: Mandiant investigated a subsequent COLD RELIC intrusion at a second US-based
+  organization
+quoteSource: 'COLD RELIC: A Case Study in Impersonation and Compromise'
+rootCause: Cloud identities and organizational impersonation
+mitigation: Use phishing-resistant MFA and review sign-in and session histories when
+  a trusted contact reports compromise.
+rules: []
+sources:
+- title: 'COLD RELIC: A Case Study in Impersonation and Compromise'
+  url: https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/
+reviewStatus: reviewed
+purls: []
+atlas: []
+attack: []
